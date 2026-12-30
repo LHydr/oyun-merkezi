@@ -1,7 +1,8 @@
-<!--BA-29975807-->
+<!--BA-29977232-->
 <!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="UTF-8">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <title>Bilişim Atölyesi – Oyun Merkezi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 58'%3E%3Crect width='54' height='58' rx='13' fill='%233d2996'/%3E%3Crect width='54' height='51' rx='13' fill='%235a3fc8'/%3E%3Cpath d='M18 11h11c6 0 9 2.500 9 7 0 3-1.500 5-4 6 3.500.800 5.500 3 5.500 6.500 0 5-3.500 7.500-9.500 7.500H18zm6.500 5v5.500h4c2 0 3-1 3-2.800S30.500 16 28.500 16zm0 10.200V33h4.700c2.200 0 3.300-1.200 3.300-3.400s-1.100-3.400-3.300-3.400z' fill='%23fff'/%3E%3Crect x='19' y='42' width='16' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
@@ -820,7 +821,7 @@ body.lv-canli #modeBox{display:none}
 .lvkop{font-size:16px;font-weight:600;color:var(--zy2)}
 .lvsec{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:12px 14px;width:100%;max-width:1060px;max-height:calc(var(--vh,1vh)*56);overflow:auto;padding:4px 6px 10px}
 .lvsk{position:relative;display:flex;align-items:center;gap:11px;border:1px solid var(--cizgi);border-radius:14px;background:#fff;color:var(--ink);padding:9px 12px;cursor:pointer;text-align:left;min-height:74px;box-shadow:0 4px 0 var(--kenar)}
-.lvkay{display:none}.lvsec.kay+.lvkay{display:block}
+.lvai{font-size:19px;background:var(--saria);border-radius:13px;padding:10px 18px}.lvyok{width:100%;max-width:460px;display:flex}.lvyok .lvin{font-size:26px;text-align:center}.gnbil{font-weight:600}.gndt{font-size:14px;font-family:var(--mono);color:var(--ink2);background:var(--kuyu);border-radius:12px;padding:10px 14px;overflow-wrap:anywhere;line-height:1.5}.yokd{display:inline-flex;gap:8px;flex-wrap:wrap;margin-left:8px;vertical-align:middle}.lvkay{display:none}.lvsec.kay+.lvkay{display:block}
 .lvsk:active{transform:translateY(4px);box-shadow:none}
 .lvsk b{font-size:19px;line-height:1.15}.lvsk small{position:absolute;right:10px;bottom:5px;font-size:14px;color:var(--ink2)}.lvsk i{margin-left:auto;font-style:normal;font-weight:800;background:#fff;color:var(--ink);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .lvsk.sec{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 0 #0c1630}.lvsk.dolu{opacity:.45;cursor:default;box-shadow:none}
@@ -1015,7 +1016,7 @@ body.portrait #lvo h1{font-size:32px}body.portrait #lvo p{font-size:18px}body.po
   <div class="hbar">
     <div class="brand">
       <span class="logo" id="logo"><svg viewBox="0 0 54 58" aria-hidden="true"><rect width="54" height="58" rx="13" fill="var(--ana2)"></rect><rect width="54" height="51" rx="13" fill="var(--ana)"></rect><text x="27" y="36" text-anchor="middle" font-family="BA Mono" font-weight="800" font-size="34" fill="#fff">B</text><rect x="19" y="41" width="16" height="4" rx="2" fill="#fff"></rect></svg></span>
-      <div><div class="bt">Bilişim Atölyesi</div><div class="bs"><span id="subTitle">Amine Hatunlar Gençlik Merkezi</span><small class="surum">V11.7</small></div></div>
+      <div><div class="bt">Bilişim Atölyesi</div><div class="bs"><span id="subTitle">Amine Hatunlar Gençlik Merkezi</span><small class="surum">V11.8</small></div></div>
     </div>
     <div class="hright"><div class="clock" id="clock">--:--</div><button id="lvCip" class="lvcip" data-lv="cip">🔗 Sınıfa bağlan</button></div>
   </div>
@@ -1272,7 +1273,7 @@ body.portrait #lvo h1{font-size:32px}body.portrait #lvo p{font-size:18px}body.po
 <div id="mash"></div>
 <div id="tclock"></div>
 <div id="note"></div>
-<script data-ba="1">window.BA11Y={"y":29975807,"s":"11.7"};</script><script data-ba="1" src="Bilisim%20Atolyesi%20-%20Ayar.txt"></script><script data-ba="1" src="Guncelleme/durum.txt"></script><script>
+<script data-ba="1">window.BA11Y={"y":29977232,"s":"11.8"};</script><script data-ba="1" src="Bilisim%20Atolyesi%20-%20Ayar.txt"></script><script data-ba="1" src="Guncelleme/durum.txt"></script><script>
 const KAYNAK = document.documentElement.outerHTML;   /* dosyanın değişmemiş hâli: "öğrenci dosyası hazırla" bunu kullanır */
 /* =====================================================================
    BİLİŞİM ATÖLYESİ – OYUN MERKEZİ  (tek dosya, internetsiz)
@@ -1477,6 +1478,17 @@ function addStudent(name, G) {
   if (s) { s.att = 'in'; G.members.push(s.id); return s; }
   s = { id: uid(), name, gen: G.gen === 'g' ? null : G.gen, av: null, att: 'in', skill: {}, st: {}, log: [], m: {} };
   S.students[s.id] = s; G.members.push(s.id); return s;
+}
+/* "1. Ayşe", "- Ali", Excel satırı (ad ve soyad ayrı sütunda), virgüllü liste: hepsi tek tek isme ayrılır */
+function isimler(t) { return String(t || '').split(/[\n\r,;]+/).map(x => x.replace(/^\s*(\d+\s*[.):-]?|[-•*])\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean); }
+/* bütün isim kutuları buradan ekler; aynı ad ikinci kez yazılırsa sessizce tek çocuk sayılmaz, haber verilir */
+function isimEkle(t) {
+  const eski = {}, yeni = [], ayni = [], geldi = []; members().forEach(s => { eski[s.id] = s.att; });
+  isimler(t).forEach(n => { const s = addStudent(n); if (!s) return; if (yeni.indexOf(s) >= 0 || eski[s.id] === 'in') ayni.push(s.name); else if (eski[s.id]) { geldi.push(s.name); eski[s.id] = 'in'; } else yeni.push(s); });
+  saveS(); const m = [];
+  if (yeni.length) m.push('✓ ' + (yeni.length > 1 ? yeni.length + ' isim eklendi.' : yeni[0].name + ' eklendi.')); if (geldi.length) m.push('✓ Burada: ' + geldi.join(', ') + '.');
+  if (ayni.length) m.push('⚠️ Zaten listede: ' + ayni.join(', ') + '. Aynı adda iki çocuk varsa soyadının ilk harfini de yaz (' + ayni[0] + ' K.).');
+  if (m.length) note(m.join(' '), ayni.length ? 7000 : 0); return yeni.concat();
 }
 function deleteStudent(id) {
   S.groups.forEach(g => g.members = g.members.filter(x => x !== id));
@@ -2416,7 +2428,7 @@ function rosterBox(inPanel) {
   return '<div class="roster"><div class="rhead">' + (inPanel ? '' : groupSelect()) +
     '<button class="btn small" data-act="shuffle">Sırayı karıştır</button><button class="btn small" data-act="az">Alfabetik</button><button class="btn small" data-act="allin">Herkes burada</button></div>' +
     '<div class="chipsbox">' + (chips || '<span class="muted">Liste boş. Aşağıya isim yaz, Enter’a bas.</span>') + '</div>' +
-    '<input class="radd" maxlength="160" placeholder="İsim yaz + Enter (virgülle birden çok: Ali, Ayşe, Can)">' +
+    '<input class="radd" maxlength="160" placeholder="İsim yaz + Enter (virgülle birden çok, ya da bir liste yapıştır)">' +
     '<div class="rhint">İsme tıklarsan bugün yok sayılır. Sıra soldan sağadır, oklarla değişir. Hızlı yoklama: F2</div></div>';
 }
 function teamsBox() {
@@ -2487,6 +2499,12 @@ document.addEventListener('input', e => {
   if (t.matches('.nm[data-pair]')) { S.pair[t.dataset.pair][+t.dataset.i] = t.value.trim(); saveS(); const lb = $('.nmlinkbox[data-pair="' + t.dataset.pair + '"][data-i="' + t.dataset.i + '"]'); if (lb) lb.innerHTML = pairLink(t.value.trim()); }
   else if (t.matches('.tname')) { S.teams.names[+t.dataset.i] = t.value.trim(); saveS(); }
 });
+/* Excel'den, Word'den ya da WhatsApp'tan kopyalanan liste: tek satırlık kutu satırları birleştirirdi, burada her satır ayrı isim olur */
+document.addEventListener('paste', e => {
+  const t = e.target; if (!t.matches || !t.matches('.radd, #otYeni')) return; const v = ((e.clipboardData || window.clipboardData).getData('text') || '').trim(); if (!/[\n\r]/.test(v)) return;
+  e.preventDefault(); if (t.id === 'otYeni') { LVA.otEkle({ n: v }); return; }
+  isimEkle(v); const where = t.closest('#tp') ? '#tp .radd' : t.closest('#qp') ? '#qp .radd' : '.overlay .radd'; refreshPeople(); const nx = $(where); if (nx) nx.focus();
+});
 document.addEventListener('change', e => {
   const t = e.target; if (t.matches('.rgroup')) { setGroup(t.value); refreshPeople(); }
   if (t.matches('.nmsel') && t.value) { const st = S.students[t.value]; if (!st) return; S.pair[t.dataset.pair][+t.dataset.i] = st.name; st.att = 'in'; saveS(); const box = t.closest('.pairbox'); $('.nm', box).value = st.name; $('.nmlinkbox', box).innerHTML = pairLink(st.name); t.value = ''; }
@@ -2495,8 +2513,7 @@ document.addEventListener('keydown', e => {
   const t = e.target;
   if (t.matches && t.matches('.radd') && e.key === 'Enter') {
     e.preventDefault();
-    t.value.split(',').map(x => x.trim()).filter(Boolean).forEach(n => addStudent(n));
-    saveS(); const where = t.closest('#tp') ? '#tp .radd' : t.closest('#qp') ? '#qp .radd' : '.overlay .radd';
+    isimEkle(t.value); const where = t.closest('#tp') ? '#tp .radd' : t.closest('#qp') ? '#qp .radd' : '.overlay .radd';
     refreshPeople(); const nx = $(where); if (nx) nx.focus();
   }
 });
@@ -3186,7 +3203,7 @@ const Quiz = (() => {
     else if (S.endAt) n = clamp(Math.floor((remSec(S.endAt) - 30) / 35), 4, 24);
     else n = 10;
     inf = isInf(g); lv = teams.map(() => INF_LIVES.quiz); if (inf) n = 20;
-    n = Math.min(n, pool.length); if (!solo) n -= n % 2; n = Math.max(n, solo ? 1 : 2);
+    n = Math.min(n, pool.length); const kac = teams.length; if (!solo) n -= n % kac; n = Math.max(n, solo ? 1 : Math.min(kac, pool.length));
     list = Deck.take('quiz', pool, q => q.id || q.q, n, true); idx = 0; won = 0; answered = true; lost = false; ms = {};
     scores = teams.map(() => 0); jokers = teams.map(() => ({ f: 1, a: 1, s: 1 }));
     if (solo) { vals = []; for (let i = 0; i < n; i++) vals.push(nice(100 * Math.pow(10000, n > 1 ? i / (n - 1) : 1))); safe = [Math.floor(n / 3) - 1, Math.floor(2 * n / 3) - 1].filter(x => x >= 0); }
@@ -3209,7 +3226,7 @@ const Quiz = (() => {
     hideOverlay(g); $('#qNext').style.visibility = 'hidden'; $('#qAud').classList.remove('on'); chips(); ladder(); basT = 0; countdown(() => { basT = Date.now(); show(); });
   };
   function nice(v) { const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
-  function val(i) { return solo ? vals[i] : (Math.floor(i / 2) + 1) * 100; }
+  function val(i) { return solo ? vals[i] : (Math.floor(i / teams.length) + 1) * 100; }
   function fmt(v) { return v.toLocaleString('tr-TR'); }
   function chips() { $('#qChips').innerHTML = teams.map((t, i) => '<div class="chip' + (i === idx % teams.length && !solo ? ' on' : '') + (inf && lv[i] <= 0 ? ' out' : '') + '">' + esc(t.name) + ': ' + (inf ? scores[i] + ' ✅ ' + '❤️'.repeat(Math.max(0, lv[i])) + '🖤'.repeat(Math.max(0, INF_LIVES.quiz - lv[i])) : fmt(solo ? (lost ? safeVal() : scoreSolo()) : scores[i])) + '</div>').join(''); }
   function scoreSolo() { return won > 0 ? vals[won - 1] : 0; }
@@ -3218,7 +3235,7 @@ const Quiz = (() => {
     const L = $('#qLadder');
     if (inf) { L.innerHTML = '<div class="cur"><span>♾️ Sonsuz</span><span>' + (idx + 1) + '. soru</span></div>' + teams.map((t, i) => '<div class="' + (lv[i] > 0 ? 'safe' : 'done') + '"><span>' + esc(t.name) + '</span><span>' + '❤️'.repeat(Math.max(0, lv[i])) + '</span></div>').join(''); return; }
     if (solo) L.innerHTML = vals.map((v, i) => '<div class="' + (safe.indexOf(i) >= 0 ? 'safe ' : '') + (i < won ? 'done ' : '') + (i === idx ? 'cur' : '') + '"><span>' + (i + 1) + '</span><span>' + fmt(v) + '</span></div>').join('');
-    else { const R = Math.ceil(list.length / 2), cr = Math.floor(idx / 2); let h = ''; for (let r = 0; r < R; r++) h += '<div class="' + (r < cr ? 'done ' : '') + (r === cr ? 'cur' : '') + (r % 5 === 4 ? ' safe' : '') + '"><span>Tur ' + (r + 1) + '</span><span>+' + fmt((r + 1) * 100) + '</span></div>'; L.innerHTML = h; }
+    else { const R = Math.ceil(list.length / teams.length), cr = Math.floor(idx / teams.length); let h = ''; for (let r = 0; r < R; r++) h += '<div class="' + (r < cr ? 'done ' : '') + (r === cr ? 'cur' : '') + (r % 5 === 4 ? ' safe' : '') + '"><span>Tur ' + (r + 1) + '</span><span>+' + fmt((r + 1) * 100) + '</span></div>'; L.innerHTML = h; }
   }
   function who() {
     const t = teams[idx % teams.length], m = t.cyc.cur();
@@ -5034,7 +5051,7 @@ function go(id) {
 }
 /* ---- yanlışlıkla menüye dönmeye karşı: oyun sürerken çift onay ---- */
 let homeArm = 0, noteTO = 0;
-function note(t) { const n = $('#note'); n.textContent = t; n.classList.add('on'); clearTimeout(noteTO); noteTO = setTimeout(() => n.classList.remove('on'), 2600); }
+function note(t, ms) { const n = $('#note'); n.textContent = t; n.classList.add('on'); clearTimeout(noteTO); noteTO = setTimeout(() => n.classList.remove('on'), ms || 2600); }
 function needConfirm() { if (!current) return false; const ov = ovOf(current); return ov.style.display === 'none' || $('.p-turn', ov).classList.contains('on'); }
 function homeRequest(btn) {
   if (LV && LV.yonlu()) { note('🔗 Bu oyunu öğretmenin başlattı. Bitince kendiliğinden ilerleyecek.'); return; }
@@ -5397,7 +5414,7 @@ function renderQP() {
     '<p class="hint2">Otomatik: bitiş saati varsa kalan zamana ve burada olan kişi sayısına göre ayarlanır. <b>Az kişi varsa</b> “Uzun” ya da “Çok uzun”u seç; süre 90 sn’ye / 2 dk’ya kadar uzayabilir (bitiş saati yoksa doğrudan o kadar olur). Oyun uzadıysa 20/30 sn seç, hemen sonraki sıradan itibaren geçerli olur.</p></div></div>' +
     '<div class="row" style="justify-content:space-between"><div class="row"><div class="grpchips light">' + S.groups.map(g => '<button data-grpq="' + g.id + '" class="' + (g.id === S.active ? 'sel' : '') + '">' + GS[g.gen].icon + ' ' + esc(g.name) + '</button>').join('') + '</div><button class="btn small" data-act="allin">Herkes burada</button></div><b>✅ ' + c.in + ' · ⏸️ ' + c.out + ' · 🏠 ' + c.gone + ' · ❌ ' + c.absent + '</b></div>' +
     '<div class="attgrid">' + ms.map(s => '<div class="attrow st-' + s.att + '" data-sid="' + s.id + '"><span data-qav="' + s.id + '" title="Avatar" style="cursor:pointer">' + avHTML(s, 36) + '</span><b>' + esc(s.name) + '</b>' + st.map(x => '<button class="attbtn' + (s.att === x[0] ? ' sel' : '') + '" data-act="att" data-v="' + x[0] + '" title="' + x[2] + '">' + x[1] + '</button>').join('') + (LV ? LV.davDugme(s) : '') + '</div>').join('') + '</div>' +
-    '<input class="radd" maxlength="160" placeholder="Yeni / geç gelen öğrenci: isim yaz + Enter">';
+    '<input class="radd" maxlength="160" placeholder="Yeni / geç gelen öğrenci: isim yaz + Enter (liste de yapıştırabilirsin)">';
   if (current && Match.g === current && Match.cur && !Match.fixed) {
     Match.syncJoin(); const playing = ovOf(current).style.display === 'none', ord = Match.order();
     let qh = '<h4>Sıra (' + esc(META.find(m => m.id === current.id).name) + ') <small class="hint2">↑ ↓ sırala, ▶ sıradaki yap, ⏭ sona at</small></h4><div class="qlist">' + ord.map((p, i) => {
@@ -5498,6 +5515,8 @@ document.addEventListener('click', e => {
 
 /* ================= YARDIMCI EL (hareketsiz kalınca nasıl oynanacağını gösterir) ================= */
 /* yalnızca dokunmatik cihazlar (telefon/tablet). Dokunmatik ekranlı dizüstüler fare ve klavyeyle sayılır. */
+/* kalemli telefon ve "masaüstü görünümü" TOUCH sayılmaz ama yine telefondur (kumanda düğmesi için) */
+const TELEFON = navigator.maxTouchPoints > 0 && !/Windows|CrOS/.test(navigator.userAgent);
 const TOUCH = window.matchMedia ? (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) : ('ontouchstart' in window);
 if (TOUCH) document.body.classList.add('touchdev');
 const COACH = {
@@ -5677,7 +5696,7 @@ window.addEventListener('beforeunload', () => Deck.flush());
              p7c öğretmen (Sınıf Panosu) · p7d ortak etkinlikler · p7e sessizlik, davranış, ders günlüğü
    Kütüphane, hesap ya da ücretli hizmet yok. İnternet yoksa oyunlar eskisi gibi çalışır.
    ===================================================================== */
-const SURUM = '11.7';
+const SURUM = '11.8';
 
 /* ================= 1) ŞİFRELEME (saf JavaScript: SHA-256, HMAC, ChaCha20) =================
    Sınıf kodundan bir anahtar üretilir; bütün mesajlar bu anahtarla şifrelenir ve imzalanır.
@@ -5991,10 +6010,15 @@ function lvSes(k) { try { if (k === 'dikkat') { [784, 988, 1175].forEach((f, i) 
 /* ekran uyumasın (ders sürerken) */
 let lvUyanik = null; function uyanikKal(v) { try { if (v && !lvUyanik && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(w => { lvUyanik = w; w.addEventListener('release', () => { lvUyanik = null; }); }).catch(() => {}); else if (!v && lvUyanik) { lvUyanik.release(); lvUyanik = null; } } catch (e) {} }
 
+/* bir bilgisayara en çok kaç çocuk oturur: ayar 0 = 1 kişi, 1 = 2 kişi, 2 = 3 kişi */
+const yerSay = cf => +cf === 2 ? 3 : +cf ? 2 : 1;
+/* çocuğun yazdığı ad: fazla boşluk atılır, hepsi küçük ya da hepsi büyük yazılmışsa düzeltilir */
+const adDuz = n => { n = String(n || '').replace(/[<>"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30).trim(); return n === n.toLocaleLowerCase('tr') || n === n.toLocaleUpperCase('tr') ? n.split(' ').map(x => x.charAt(0).toLocaleUpperCase('tr') + x.slice(1).toLocaleLowerCase('tr')).join(' ') : n; };
+
 /* ================= 6) ÖĞRENCİ BİLGİSAYARI ================= */
 const Og = (() => {
   const o = { canli: false, st: null, kos: null, koBit: '', br: null };
-  let H = null, nSon = 0, sonH = 0, ofs = 0, ofL = [], ro = null, owK = '', owG = null, istT = {}, sonKalp = 0, kalpK = '', secim = [], secT = 0, yr = 0, cmG = {}, turT = 0, gecis = false, perdeK = '', sonK = 0, cikis = 0, ozetK = null, girdi = 0;
+  let H = null, nSon = 0, sonH = 0, ofs = 0, ofL = [], ro = null, owK = '', owG = null, istT = {}, sonKalp = 0, kalpK = '', secim = [], secT = 0, yr = 0, cmG = {}, turT = 0, gecis = false, perdeK = '', sonK = 0, cikis = 0, ozetK = null, girdi = 0, yokAc = false, yokL = [], yanM = false;
   let kuyruk = store.get('kuyruk', []); if (!Array.isArray(kuyruk)) kuyruk = [];
   try { o.koBit = LS.getItem('ba11_kobit') || ''; o.br = JSON.parse(LS.getItem('ba11_br') || 'null'); } catch (e) {}
   const hz = () => Date.now() + ofs;                                             /* öğretmenin saati */
@@ -6013,6 +6037,7 @@ const Og = (() => {
     if (ko) return 'bekle';
     if (s.et && (!s.et.kim || s.et.kim.indexOf(LVDEV) >= 0)) return 'etkinlik';
     if (izinListe()) return 'serbest';
+    if (yanM && s.os === 1 && w().length < yerSay(s.cf)) return 'otur';
     return 'bekle';
   }
   function izinListe() { const s = o.st, b = ben(); if (!o.canli || !s) return null; const z = (b && b.iz) || s.iz; if (!z) return null; return z[0] === '*' ? META.filter(m => m.id !== 'ciz').map(m => m.id) : z.filter(x => x !== 'ciz'); }
@@ -6101,7 +6126,7 @@ const Og = (() => {
     G.members = l.map(x => x.id);
     l.forEach(x => { let s = S.students[x.id]; if (!s) s = S.students[x.id] = { id: x.id, name: x.n, gen: x.g, av: x.av, att: 'in', skill: {}, st: {}, log: [], m: {}, canli: 1 }; s.name = x.n; s.gen = x.g; s.av = x.av; s.att = 'in'; Object.assign(s.skill, x.sk || {}); if (x.m) s.m = Object.assign({}, x.m); });
     if (S.active !== 'canli') { S.onceki = S.active; S.active = 'canli'; }
-    S.players = l.length > 1 ? 'two' : 'one'; l.forEach((x, i) => { if (i < 2) S.pair[S.players][i] = x.n; }); saveS(); applyLook(); renderModeBox(); secim = [];
+    S.players = l.length > 1 ? 'two' : 'one'; l.forEach((x, i) => { if (i < 2) S.pair[S.players][i] = x.n; }); saveS(); applyLook(); renderModeBox(); secim = []; yanM = yokAc = false; yokL = [];
     uygula(false);
   }
   function ayarAl(d) {   /* öğretmenin ayarları ve soruları */
@@ -6113,15 +6138,15 @@ const Og = (() => {
     const g = GAMES[ko.g]; if (!g) { o.koBit = ko.id; return; }
     if (ko.son && ko.son - hz() < 12000) { o.koBit = ko.id; return; }
     const id = ko.id; o.kos = { id, g: ko.g, ko, kay: [], t: Date.now(), bitti: 0, basladi: 0, sira: siraBul(id) }; turT = 0;
-    izinliGit(ko.g); Object.keys(ko.o || {}).forEach(k => { if (g.o[k] !== undefined) g.o[k] = ko.o[k]; }); if (g.onOpt) g.onOpt();
+    yanM = false; izinliGit(ko.g); Object.keys(ko.o || {}).forEach(k => { if (g.o[k] !== undefined) g.o[k] = ko.o[k]; }); if (g.onOpt) g.onOpt();
     setTimeout(() => { const k = o.kos; if (!k || k.id !== id || k.basladi) return; k.basladi = Date.now(); if (current !== g) izinliGit(ko.g); delete S.sess[g.id]; ciz(); g.start(); kalp(true); }, clamp(ko.at - hz(), 0, 20000));
     ciz();
   }
-  /* ikili oturanlarda her yeni oyuna sırayla diğeri başlar (sayfa yenilense de aynı oyunda sıra değişmez) */
+  /* birlikte oturanlarda her yeni oyuna sırayla biri başlar (sayfa yenilense de aynı oyunda sıra değişmez) */
   function siraBul(id) {
-    const k = w().slice(); if (k.length !== 2) return k; let e = {}; try { e = JSON.parse(LS.getItem('ba11_ilk') || '{}'); } catch (x) {}
-    const ilk = e.i === id && k.indexOf(e.s) >= 0 ? e.s : e.s === k[0] ? k[1] : k[0]; try { LS.setItem('ba11_ilk', JSON.stringify({ i: id, s: ilk })); } catch (x) {}
-    return ilk === k[0] ? k : [k[1], k[0]];
+    const k = w().slice(), n = k.length; if (n < 2) return k; let e = {}; try { e = JSON.parse(LS.getItem('ba11_ilk') || '{}'); } catch (x) {}
+    const ilk = e.i === id && k.indexOf(e.s) >= 0 ? e.s : k[(k.indexOf(e.s) + 1) % n]; try { LS.setItem('ba11_ilk', JSON.stringify({ i: id, s: ilk })); } catch (x) {}
+    const b = k.indexOf(ilk); return k.slice(b).concat(k.slice(0, b));
   }
   function kosuBitir() {
     const k = o.kos, g = GAMES[k.g];
@@ -6166,6 +6191,7 @@ const Og = (() => {
     else if (d.c === 'sure' && current && current.ekle) { current.ekle(d.v); note('⏱️ Öğretmenin ' + d.v + ' saniye ekledi'); }
     else if (d.c === 'dur') setUserPause(!!d.v);
     else if (d.c === 'bas' && turnShown(current)) Match.play();
+    else if (d.c === 'adr') { yokL = yokL.filter(y => y.i !== d.i); if (kip() === 'otur') oturCiz(); note('Öğretmenin: Adını listeden seç. Bulamazsan elini kaldır.', 7000); }
     else if (d.c === 'yenile') { cikisIzin = true; location.reload(); }
     else if (d.c === 'yd') { if (d.b && d.b !== Ag.boot) return; try { LS.removeItem('ba11_dev'); } catch (e) {} cikisIzin = true; IDB.del('ba11dev').then(() => location.reload()); setTimeout(() => location.reload(), 1500); }
     else if (d.c === 'cik') { cikis = o.st ? o.st.ses : 0; LVC.oto = 0; lvcKaydet(); birak('cik'); Ag.dur(); }
@@ -6203,7 +6229,7 @@ const Og = (() => {
     if (ko) h += '<h1>Bitirdiniz!</h1><p>Arkadaşlarınız bitirince birlikte devam edeceğiz. Sessizce bekleyin.</p>' + (ko.md === 'hedef' && ko.hd ? '<div class="lvhedef"><b>Sınıf hedefi</b><div class="cbar"><i style="width:' + Math.min(100, Math.round((ko.tp || 0) * 100 / ko.hd)) + '%"></i></div><span>' + (ko.tp || 0) + ' / ' + ko.hd + '</span></div>' : '');
     else if (so) h += '<div class="lvsonuc">' + sonucHTML(so, w()) + '</div>';
     else h += '<h1>' + (w().length ? 'Hoş geldin' + (w().length > 1 ? 'iz' : '') + '!' : 'Hazır!') + '</h1><p>' + esc(s.bm || 'Birazdan başlıyoruz. Arkana yaslan, öğretmenini bekle.') + '</p>';
-    h += (so && so.pd ? '' : sozHTML()) + '<div class="row">' + yrDugme() + (s.os === 1 && !ko && w().length ? '<button class="btn small lvhayalet" data-lv="benDegil">Bu ben değilim</button>' : '') + '</div>';
+    h += (so && so.pd ? '' : sozHTML()) + '<div class="row">' + yrDugme() + (s.os === 1 && !ko && w().length ? '<button class="btn small lvhayalet" data-lv="benDegil">Bu ben değilim</button>' + (w().length < yerSay(s.cf) ? '<button class="btn small lvhayalet" data-lv="yanAc">Yanıma arkadaşım oturdu</button>' : '') : '') + '</div>';
     if (Date.now() - sonH > 12000) h += '<div class="lvkop">📡 Öğretmenin bilgisayarı aranıyor…</div>';
     perde(h, 'bekle');
   }
@@ -6212,12 +6238,28 @@ const Og = (() => {
     if (s.os === 0) { perde(noTag() + '<div class="lvbig">🪑</div><h1>Yerin hazırlanıyor</h1><p>Öğretmenin seni bu bilgisayara yerleştirecek. Sessizce bekle.</p>', 'otur'); return; }
     const dolu = {}; Object.keys(s.pc).forEach(d => (s.pc[d].w || []).forEach(id => { if (d !== LVDEV) dolu[id] = s.pc[d].no; }));
     if (secT && Date.now() - secT > 6000) secT = 0;
-    perde(noTag() + '<h1>Kim oturuyor?</h1><p>' + (s.cf ? 'İki kişiyseniz ikiniz de adınıza tıklayın.' : 'Adına tıkla.') + '</p><div class="lvsec">' + ro.l.map(x => { const v = secim.indexOf(x.id) >= 0, dl = dolu[x.id]; return '<button class="lvsk' + (v ? ' sec' : '') + (dl ? ' dolu' : '') + '" data-lv="sec" data-id="' + x.id + '"' + (dl ? ' disabled' : '') + '>' + avHTML({ av: x.av }, 58) + '<b>' + esc(x.n) + '</b>' + (dl ? '<small>' + dl + ' numarada</small>' : v ? '<i>' + (secim.indexOf(x.id) + 1) + '</i>' : '') + '</button>'; }).join('') + '</div><p class="lvkay">Adın görünmüyorsa aşağı kaydır.</p><button class="btn primary big" data-lv="secTamam"' + (secim.length && !secT ? '' : ' disabled') + '>' + (secT ? '⏳ Kaydediliyor…' : 'Tamam') + '</button>', 'otur');
+    const kap = yerSay(s.cf), b = ben(), ai = (b && b.ai) || [], bek = yokL.filter(y => !ro.l.some(x => x.n === y.n));
+    if (yokAc) {
+      perde(noTag() + '<h1>Adını yaz</h1><p>Öğretmenin onaylayınca listeye eklenirsin.</p><div class="lvyok" data-k="yok" data-sabit="1"></div><div class="row"><button class="btn primary big" data-lv="yokGon">Öğretmene gönder</button><button class="btn" data-lv="yokKap">← Listeye dön</button></div>', 'otur');
+      const kt = lvo.querySelector('.lvyok'); if (kt && !kt.firstChild) { kt.innerHTML = '<input class="lvin" id="yokAd" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Adın">'; const g = kt.firstChild; g.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); LVA.yokGon(); } }); g.focus(); }
+      return;
+    }
+    const yokH = bek.map(y => '<div class="lvai">' + (ai.indexOf(y.i) >= 0 ? '⏳ <b>' + esc(y.n) + '</b>: öğretmenin birazdan onaylayacak. Bekle.' : Date.now() - y.t > 7000 ? '✋ <b>' + esc(y.n) + '</b>: haber gitmedi. Elini kaldır, öğretmenine söyle.' : '⏳ <b>' + esc(y.n) + '</b>: öğretmenine gönderiliyor…') + '</div>').join('');
+    perde(noTag() + '<h1>Kim oturuyor?</h1><p>' + (yanM ? 'Yeni gelen adına tıklasın, sonra Tamam’a basın.' : kap === 3 ? 'Kaç kişiyseniz hepiniz adınıza tıklayın (en çok 3).' : kap === 2 ? 'İki kişiyseniz ikiniz de adınıza tıklayın.' : 'Adına tıkla.') + '</p><div class="lvsec" data-k="sec">' + ro.l.slice().sort((x, y) => x.n.localeCompare(y.n, 'tr')).map(x => { const v = secim.indexOf(x.id) >= 0, dl = dolu[x.id]; return '<button class="lvsk' + (v ? ' sec' : '') + (dl ? ' dolu' : '') + '" data-lv="sec" data-id="' + x.id + '"' + (dl ? ' disabled' : '') + '>' + avHTML({ av: x.av }, 58) + '<b>' + esc(x.n) + '</b>' + (dl ? '<small>' + dl + ' numarada</small>' : v ? '<i>' + (secim.indexOf(x.id) + 1) + '</i>' : '') + '</button>'; }).join('') + '</div><p class="lvkay">Adın görünmüyorsa aşağı kaydır.</p>' + yokH + '<div class="row"><button class="btn primary big" data-lv="secTamam"' + (secim.length && !secT ? '' : ' disabled') + '>' + (secT ? '⏳ Kaydediliyor…' : 'Tamam') + '</button>' + (bek.length < kap ? '<button class="btn" data-lv="yokAc">Adım listede yok</button>' : '') + (yanM ? '<button class="btn" data-lv="yanKap">Vazgeç</button>' : '') + '</div>', 'otur');
     const sl = lvo.querySelector('.lvsec'); if (sl) sl.classList.toggle('kay', sl.scrollHeight > sl.clientHeight + 8);
   }
   LVA.don = () => { Koru.tamIste(); setTimeout(() => { Koru.kontrol(); ciz(); }, 250); };
-  LVA.sec = d => { const i = secim.indexOf(d.id); if (i >= 0) secim.splice(i, 1); else { if (secim.length >= (o.st && o.st.cf ? 2 : 1)) secim.shift(); secim.push(d.id); } Snd.click(); oturCiz(); };
+  LVA.sec = d => { const i = secim.indexOf(d.id); if (i >= 0) secim.splice(i, 1); else { if (secim.length >= yerSay(o.st && o.st.cf)) secim.shift(); secim.push(d.id); } Snd.click(); oturCiz(); };
   LVA.secTamam = () => { if (!secim.length) return; secT = Date.now(); Ag.gonder('ot', { w: secim }, { hepsi: true }); oturCiz(); };
+  LVA.yokAc = () => { yokAc = true; oturCiz(); }; LVA.yokKap = () => { yokAc = false; oturCiz(); };
+  LVA.yokGon = () => {
+    const g = $('#yokAd'), n = adDuz(g && g.value); if (n.replace(/[^a-zçğıöşüâîû]/gi, '').length < 2) { note('Önce adını yaz.'); if (g) g.focus(); return; }
+    const v = ro && ro.l.find(x => norm(x.n) === norm(n)); if (v) { yokAc = false; if (secim.indexOf(v.id) < 0) LVA.sec({ id: v.id }); else oturCiz(); note('Adın listede var. Tamam’a bas.'); return; }
+    if (!yokL.some(y => norm(y.n) === norm(n))) { const y = { i: Kripto.kimlik(8), n, t: Date.now(), g: 0 }; yokL.push(y); yokYolla(y); } yokAc = false; Snd.click(); oturCiz();
+  };
+  /* öğretmen "aldım" diyene kadar ara ara yeniden gider; aynı kimlikle gittiği için iki kez sorulmaz */
+  function yokYolla(y) { y.g = Date.now(); Ag.gonder('ad', { i: y.i, n: y.n, w: secim.length ? secim : w() }, { hepsi: true }); }
+  LVA.yanAc = () => { yanM = true; secim = w().slice(); ciz(); }; LVA.yanKap = () => { yanM = yokAc = false; secim = []; ciz(); };
   LVA.benDegil = () => ask('Bu sen değil misin?', 'Adını yeniden seçeceksin.', [{ t: 'Adımı yeniden seçeyim', cls: 'primary', fn: () => { Ag.gonder('ot', { w: [] }, { hepsi: true }); secim = []; } }]);   /* çift tıklayan çocuk yanlışlıkla yerinden olmasın */
   LVA.yardim = () => {
     if (yr) { yr = 0; kalp(true); ciz(); yrPaint(); return; }
@@ -6241,6 +6283,7 @@ const Og = (() => {
     if (secT && now - secT > 6000) { secT = 0; ciz(); }
     /* sıra ekranında oyalanma: 25 saniyede kendiliğinden başlar */
     if (o.kos && o.kos.basladi && !paused && turnShown(current)) { if (!turT) turT = now; const kl = Math.ceil(25 - (now - turT) / 1000), e = $('.lvoto', ovOf(current)); if (e) e.textContent = '⏳ ' + Math.max(0, kl) + ' saniye sonra kendiliğinden başlar'; if (kl <= 0) { turT = 0; Match.play(); } } else turT = 0;
+    if (yokL.length && o.canli) { const a = (ben() || {}).ai || []; yokL.forEach(y => { if (a.indexOf(y.i) < 0 && now - y.g > 4000) yokYolla(y); }); }
     if (now - (o.czT || 0) > 1500) { o.czT = now; ciz(); yrPaint(); if (o.st && (!ro || ro.r !== o.st.ro || (w().length && w().join(',') + '#' + ((ben() || {}).wr || 0) !== owK))) uygula(false); }
     Gos.tik(now); const bn = ben(); if (bn && bn.gr && now - (o.ekT || 0) > 900) { o.ekT = now; const e = Ayna.cek(); if (e) Ag.gonder('ek', e, { agir: true }); }
   });
@@ -6308,7 +6351,7 @@ const Sn = (() => {
   /* ---------- duyuru ---------- */
   function durum() {
     const pc = {}, ys = yrSira(); if (H.ko && H.ko.md === 'hedef') H.ko.tp = hedefPc(H.ko).reduce((t, d) => t + pcPuan(d, H.ko), 0);
-    pcler().forEach(d => { const p = H.pc[d], q = pc[d] = { no: p.no, w: p.w || [] }; if (p.kl) q.kl = p.kl; if (p.ko) q.ko = p.ko; if (p.iz) q.iz = p.iz; if (p.wr) q.wr = p.wr; if (p.hk) q.hk = p.hk; const i = ys.indexOf(d); if (i >= 0) q.hs = i + 1; if (P[d] && P[d].gor > Date.now()) q.gr = 1; });
+    pcler().forEach(d => { const p = H.pc[d], q = pc[d] = { no: p.no, w: p.w || [] }; if (p.kl) q.kl = p.kl; if (p.ko) q.ko = p.ko; if (p.iz) q.iz = p.iz; if (p.wr) q.wr = p.wr; if (p.hk) q.hk = p.hk; const i = ys.indexOf(d); if (i >= 0) q.hs = i + 1; if (P[d] && P[d].gor > Date.now()) q.gr = 1; if (P[d] && P[d].ad && P[d].ad.length) q.ai = P[d].ad.map(a => a.i); });
     return { n: ++n, r: H.r, z: Date.now(), t0: H.t0, ses: H.ses, kl: H.kl, gs: H.gs, os: H.os, cf: H.cf, et: H.et, ko: H.ko && !H.ko.kap ? H.ko : null, iz: H.iz, so: H.so, ss: H.ss, gv: H.gv, tam: H.tam, bm: H.bm, en: S.endAt || null, ro: liste().k, ay: ayarKimlik(), lan: LVC.lan && LVC.lan.length ? LVC.lan : null, pc };
   }
   function yayinla() { if (!H.on || !Ag.acik) return; sonYay = Date.now(); Ag.gonder('d', durum(), { hepsi: true }); }
@@ -6344,10 +6387,20 @@ const Sn = (() => {
     else if (m.t === 'ky') kacis(f, d.b, d.w, d.s);
     else if (m.t === 'yr') yardim(f, d.h);
     else if (m.t === 'ot') otur(f, d.w || [], true);
+    else if (m.t === 'ad') adGeldi(f, d);
     else if (m.t === 'is') istek(f, d);
     else if (m.t === 'et') Etk.hAl(f, d, m);
     else if (m.t === 'ek') { Ayna.al(f, d); Kum.kare(f, d); }
   }
+  /* listede olmayan çocuk adını yazdı: öğretmen onaylamadan listeye girmez */
+  function adGeldi(f, d) {
+    const x = P[f], n = adDuz(d.n), i = String(d.i || '').slice(0, 12); if (!x || !n || !i) return; x.ad = x.ad || []; x.adB = x.adB || {}; if (x.adB[i]) return;
+    const e = x.ad.find(a => a.i === i); if (e) { e.w = d.w || []; return; } if (x.ad.length >= 3) return;
+    x.ad.push({ i, n, w: Array.isArray(d.w) ? d.w.slice(0, 3) : [] }); olay('🙋', pcAd(f) + ': “' + n + '” listede yok', { d: f }); lvSes('yumusak'); degisti();
+  }
+  const ilkAd = n => norm(String(n).split(' ')[0]), oturan = () => { const o = {}; Object.keys(H.pc).forEach(d => (H.pc[d].w || []).forEach(id => { o[id] = d; })); return o; };
+  /* listede benzer adla duran ama oturmamış çocuk (ör. "Zeynep" yazdı, listede "Zeynep Kaya" var) */
+  const benzer = n => { const o = oturan(); return members().filter(s => !o[s.id] && ilkAd(s.name) === ilkAd(n)).slice(0, 3); };
   function yardim(f, h) { const x = P[f], p = H.pc[f]; if (!x || !p || (p.hk && h <= p.hk) || x.hl === h) return; x.hl = h; olay('✋', pcAd(f) + ' yardım istiyor' + (adlar(f).length ? ' · ' + adlar(f).join(', ') : ''), { d: f, k: 'yr' }); lvSes('yumusak'); degisti(); }
   function kacis(f, b, w, s) {
     const x = P[f], p = H.pc[f]; if (!x || !p) return;
@@ -6368,7 +6421,7 @@ const Sn = (() => {
   function ayarPaket() { ayT = 0; const k = ayarKimlik(); return { k, a: ayarlar(), q: S.qbank, sessiz: 1 }; }
   /* ---------- oturma ---------- */
   function otur(f, w, cocuk) {
-    const p = H.pc[f]; if (!p) return; const l = liste(true).l.map(x => x.id); w = w.filter((id, i) => l.indexOf(id) >= 0 && w.indexOf(id) === i).slice(0, H.cf ? 2 : 1);
+    const p = H.pc[f]; if (!p) return; const l = liste(true).l.map(x => x.id); w = w.filter((id, i) => l.indexOf(id) >= 0 && w.indexOf(id) === i).slice(0, yerSay(H.cf));
     if (cocuk && H.os === 0) return;
     w = w.filter(id => { const e = Object.keys(H.pc).find(d => d !== f && (H.pc[d].w || []).indexOf(id) >= 0); if (!e) return true; if (cocuk && canli(e)) return false; H.pc[e].w = H.pc[e].w.filter(q => q !== id); return true; });
     p.w = w; p.wr = ++wrN; if (w.length) { olay('🪑', pcAd(f) + ': ' + adlar(f).join(' ve '), { d: f }); if (!deneme(f)) { w.forEach(id => { S.students[id].att = 'in'; }); saveS(); Ders.geldi(w); } } degisti();
@@ -6378,12 +6431,14 @@ const Sn = (() => {
   function esle(md) {
     const pcs = acikPc(), ks = presentSt().map(s => s.id); if (!pcs.length) return '⚠️ Bağlı bilgisayar yok.'; if (!ks.length) return '⚠️ Listede burada olan öğrenci yok.';
     if (md === 'gecen') { const e = H.sonOt[grp().id] || {}; let c = 0; pcs.forEach(d => H.pc[d].w = []); pcs.forEach(d => { const w = (e[H.pc[d].no] || []).filter(id => ks.indexOf(id) >= 0); if (w.length) { otur(d, w); c += w.length; } }); degisti(); return c ? '🪑 ' + c + ' öğrenci geçen dersteki yerine oturdu.' : 'Geçen dersten kayıtlı yer yok.'; }
-    const nP = pcs.length, cift = clamp(ks.length - nP, 0, H.cf ? nP : 0), son = Date.now() - 40 * 86400000;
-    const bedel = a => { let c = 0; for (let i = 0; i < cift; i++) { const x = a[i * 2], y = a[i * 2 + 1], k = cAnah(x, y); if (H.ayr.indexOf(k) >= 0) c += 1000; if ((H.cift[k] || 0) > son) c += 25; const f = Math.abs(seviye(x) - seviye(y)); if (md === 'usta') c -= f * 4; else if (md === 'denk') c += f * 6; } return c; };
+    /* çocuklar bilgisayarlara eşit dağılır: önce herkese bir yer, sonra ikinci ve (açıksa) üçüncü kişiler */
+    const nP = pcs.length, kap = yerSay(H.cf), T = Math.min(ks.length, nP * kap), son = Date.now() - 40 * 86400000, boy = []; for (let i = 0; i < Math.min(nP, T); i++) boy.push(Math.floor(T / nP) + (i < T % nP ? 1 : 0));
+    const kume = a => { let i = 0; return boy.map(b => a.slice(i, i += b)); }, cokIu = boy.filter(b => b > 1).length;
+    const bedel = a => { let c = 0; kume(a).forEach(g => { for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const x = g[i], y = g[j], k = cAnah(x, y); if (H.ayr.indexOf(k) >= 0) c += 1000; if ((H.cift[k] || 0) > son) c += 25; const f = Math.abs(seviye(x) - seviye(y)); if (md === 'usta') c -= f * 4; else if (md === 'denk') c += f * 6; } }); return c; };
     let a = shuffle(ks), b = bedel(a); for (let i = 0; i < 1500; i++) { const t = a.slice(), x = Math.floor(Math.random() * t.length), y = Math.floor(Math.random() * t.length); [t[x], t[y]] = [t[y], t[x]]; const c = bedel(t); if (c <= b) { a = t; b = c; } }
-    Object.keys(H.pc).forEach(d => H.pc[d].w = []); const gr = []; for (let i = 0; i < cift; i++) gr.push([a[i * 2], a[i * 2 + 1]]); for (let i = cift * 2; i < a.length && gr.length < nP; i++) gr.push([a[i]]);
+    Object.keys(H.pc).forEach(d => H.pc[d].w = []); const gr = kume(a);
     shuffle(gr).forEach((w, i) => { H.pc[pcs[i]].w = w; H.pc[pcs[i]].wr = ++wrN; }); const acikta = a.length - gr.reduce((t, w) => t + w.length, 0); Ders.geldi([].concat.apply([], pcs.filter(d => !deneme(d)).map(d => H.pc[d].w))); degisti();
-    return '🪑 ' + (a.length - acikta) + ' öğrenci yerleşti' + (cift ? ' (' + cift + ' bilgisayarda ikişer kişi)' : '') + '.' + (acikta > 0 ? ' ⚠️ ' + acikta + ' öğrenciye bilgisayar kalmadı.' : '');
+    return '🪑 ' + (a.length - acikta) + ' öğrenci yerleşti' + (cokIu ? ' (' + cokIu + ' bilgisayarda ' + (kap === 3 && boy[0] === 3 ? '2-3' : '2') + ' kişi)' : '') + '.' + (acikta > 0 ? ' ⚠️ ' + acikta + ' öğrenciye bilgisayar kalmadı.' + (kap < 3 ? ' “En çok ' + (kap + 1) + ' kişi”yi seçip yeniden dağıt.' : '') : '');
   }
   /* ---------- kayıtlar: her çocuğun sonucu bu bilgisayardaki dosyasına işlenir ---------- */
   function sonucAl(f, l) {
@@ -6439,7 +6494,7 @@ const Sn = (() => {
   /* ---------- öğretmenin yaptığı her iş buradan geçer (bilgisayardan da, telefondan da) ---------- */
   function bitirSon() {
     H.bz = 0; const oz = {}; pcler().forEach(d => { const t = (H.pc[d].w || []).map(id => Ders.cumle(id)).filter(Boolean); if (t.length) oz[d] = t; });
-    const e = {}; pcler().forEach(d => { const w = H.pc[d].w || []; if (w.length && !deneme(d)) e[H.pc[d].no] = w.slice(); if (w.length === 2) H.cift[cAnah(w[0], w[1])] = Date.now(); }); if (Object.keys(e).length) H.sonOt[grp().id] = e;
+    const e = {}; pcler().forEach(d => { const w = H.pc[d].w || []; if (w.length && !deneme(d)) e[H.pc[d].no] = w.slice(); for (let i = 0; i < w.length; i++) for (let j = i + 1; j < w.length; j++) H.cift[cAnah(w[i], w[j])] = Date.now(); }); if (Object.keys(e).length) H.sonOt[grp().id] = e;
     const son = () => { if (!H.on) Ag.gonder('d', { n: ++n, z: Date.now(), t0: H.t0, ses: H.ses, bt: 1, oz, pc: {} }, { hepsi: true }); };
     H.on = 0; H.can = 0; H.kl = H.gs = H.ko = H.iz = H.so = null; kaydetSimdi(); Ders.bitir(); uyanikKal(false); son(); setTimeout(son, 500); setTimeout(son, 1300); setTimeout(() => { if (!H.on) Ag.dur(); haber(); }, 2600); haber(); if (Sn.bitince) Sn.bitince();
   }
@@ -6467,7 +6522,18 @@ const Sn = (() => {
     esle(p) { const t = esle(p.md); olay('🪑', t.replace(/^🪑 /, '')); note(t); haber(); }, bosalt() { Object.keys(H.pc).forEach(d => { H.pc[d].w = []; }); degisti(); }, ayri(p) { const k = cAnah(p.a, p.b), i = H.ayr.indexOf(k); if (i >= 0) H.ayr.splice(i, 1); else H.ayr.push(k); degisti(); },
     yoklama() { const w = {}; Object.keys(H.pc).forEach(d => (H.pc[d].w || []).forEach(id => w[id] = 1)); let c = 0; members().forEach(s => { if (w[s.id]) s.att = 'in'; else if (s.att === 'in') { s.att = 'absent'; c++; } }); saveS(); lst = null; note('✓ Yoklama oturanlara göre alındı' + (c ? ' · ' + c + ' kişi yok yazıldı' : '')); degisti(); refreshPeople(); },
     ayar(p) { if (['os', 'cf', 'gv', 'tam', 'ks', 'giz', 'bm'].indexOf(p.k) >= 0) { H[p.k] = p.v; degisti(); } }, klavye(p) { H.kbz = p.v || ''; ayT = 0; degisti(); },
-    ekleOgrenci(p) { const s = addStudent(p.n); if (s) { saveS(); lst = null; degisti(); refreshPeople(); note('✓ ' + s.name + ' eklendi'); } }, bitis(p) { S.endAt = p.v; saveS(); tickClock(); degisti(); },
+    ekleOgrenci(p) { isimEkle(p.n); lst = null; degisti(); refreshPeople(); },
+    /* p.id: listedeki bir çocuk seçildi · yoksa p.n (düzeltilmiş ad) yeni öğrenci olarak eklenir ve o bilgisayara oturur */
+    adEkle(p) {
+      const x = P[p.d], q = H.pc[p.d], a = x && x.ad && x.ad.find(y => y.i === p.i); if (!a || !q) return; const o = oturan(), n = adDuz(p.n || a.n); if (!n) return;
+      let s = p.id ? S.students[p.id] : members().find(y => norm(y.name) === norm(n));
+      if (s && o[s.id] && o[s.id] !== p.d) { const t = '“' + s.name + '” zaten ' + H.pc[o[s.id]].no + ' numarada oturuyor. İki çocuğun adı aynıysa Düzelt’e bas, soyadının ilk harfini ekle.'; a.u = t; note('⚠️ ' + t, 7000); haber(); return; }
+      const yeniMi = !s; if (!s) s = addStudent(n); if (!s) return; s.att = 'in'; saveS(); lst = null; x.ad = x.ad.filter(y => y !== a); x.adB[a.i] = 1; if (yeniMi) olay('➕', s.name + ' listeye eklendi', { d: p.d });
+      const w = (q.w || []).slice(); a.w.concat(s.id).forEach(id => { if (w.indexOf(id) < 0 && (!o[id] || o[id] === p.d)) w.push(id); });
+      if (w.length > yerSay(H.cf)) { const t = s.name + ' listede, ama ' + pcAd(p.d) + ' dolu. Oturma’dan yer ver' + (yerSay(H.cf) < 3 ? ' ya da “En çok ' + (yerSay(H.cf) + 1) + ' kişi”yi seç.' : '.'); note('⚠️ ' + t, 7000); olay('⚠️', t); degisti(); } else otur(p.d, w);
+      refreshPeople();
+    },
+    adSil(p) { const x = P[p.d], a = x && x.ad && x.ad.find(y => y.i === p.i); if (!a) return; x.ad = x.ad.filter(y => y !== a); x.adB[a.i] = 1; cm(p.d, 'adr', { i: a.i }); degisti(); }, bitis(p) { S.endAt = p.v; saveS(); tickClock(); degisti(); },
     etk(p) { const en = Etk.engel(p); if (en) { baslamadi(en); return; } if (H.ko) sonucla(true); H.kl = null; H.gs = null; H.so = null; Etk.hBaslat(p); }, etkn(p) { Etk.hKomut(p); }, goster(p) { Etk.goster(p); }, sessiz(p) { Sessiz.komut(p); },
     kodYeni(p) { LVC.kod = Array.from(Kripto.rnd(12)).map((v, i) => i ? v % 10 : 1 + v % 9).join(''); LVC.dh = 0; lvcKaydet(); if (H.on) { H.pc = {}; Object.keys(P).forEach(d => delete P[d]); baglan(); degisti(); } if (!(p && p.sessiz)) note('✓ Yeni kod: ' + kodYaz(LVC.kod)); },
     /* ders planı: adımlar önceden dizilir, derste tek tuşla sıradakine geçilir; iki gruba aynı ders verilebilir */
@@ -6504,7 +6570,7 @@ const Sn = (() => {
     if (ko) { const h = hedefPc(ko); D.ko = { id: ko.id, g: ko.g, md: ko.md, sn: ko.sn, tr: ko.tr, at: ko.at, son: ko.son || null, hd: ko.hd || 0, tk: ko.tk || null, n: h.length, b: h.filter(d => bittiMi(d, ko)).length }; }
     D.et = Etk.panoOzet(); const ot = {}; Object.keys(H.pc).forEach(d => (H.pc[d].w || []).forEach(id => ot[id] = H.pc[d].no));
     D.ks = members().map(s => ({ id: s.id, n: s.name, a: s.att, p: ot[s.id] || 0, y: Davr.say(s.id, 1), u: Davr.say(s.id, -1), t: Ders.puan(s.id) }));
-    const bu = {}; D.ks.forEach(s => bu[s.id] = 1); D.ay = H.ayr.filter(k => k.split('|').every(id => bu[id])); return D;   /* yalnız bu gruptaki çiftler; öteki grubunkiler durur, kendi dersinde görünür */
+    const bu = {}; D.ks.forEach(s => bu[s.id] = 1); D.ad = []; pcler().forEach(d => { if (P[d] && P[d].ad && canli(d)) P[d].ad.forEach(a => D.ad.push({ d, no: H.pc[d].no, i: a.i, n: a.n, u: a.u || '', b: benzer(a.n).map(s => [s.id, s.name]) })); }); D.ay = H.ayr.filter(k => k.split('|').every(id => bu[id])); return D;   /* yalnız bu gruptaki çiftler; öteki grubunkiler durur, kendi dersinde görünür */
   }
   function basla() { if (DEMO || S.role !== 'teacher' || !H.on) return false; if (Date.now() - (H.can || 0) > 2.5 * 3600000) { H.on = 0; kaydetSimdi(); return false; } H.t0 = Date.now(); baglan(); note('🖥️ Canlı ders kaldığı yerden sürüyor'); setTimeout(yayinla, 1500); return true; }
   return { H, P, act, yap, pano, degisti, yayinla, olay, haber, dinle(f) { dinleyen.push(f); }, canli, pcler, acikPc, adlar, pcAd, liste, cm, kosuOf, hedefPc, bittiMi, pcPuan, basla, kaydet, deneme, plan, yenidenBaglan, get acik() { return !!H.on; }, seviye, takimOf };
@@ -6531,22 +6597,23 @@ const Kum = (() => {
   }
   const bas = {}, yanlis = {}, izl = {}; let sonP = 0, sonK = '';
   const kimler = () => Object.keys(bas).filter(f => Sn.H.kum[f] && Date.now() - bas[f] < 15000);
-  function gonderPano(z) { const k = kimler(); if (!k.length) return; const D = Sn.pano(); const s = JSON.stringify(D.pc) + JSON.stringify([D.ko, D.et, D.st, D.fd.length]); if (!z && s === sonK && Date.now() - sonP < 4000) return; sonK = s; sonP = Date.now(); k.forEach(f => Ag.gonder('pn', D, { to: f })); }
+  function gonderPano(z) { const k = kimler(); if (!k.length) return; const D = Sn.pano(); const s = JSON.stringify(D.pc) + JSON.stringify([D.ko, D.et, D.st, D.fd.length, D.ad]); if (!z && s === sonK && Date.now() - sonP < 4000) return; sonK = s; sonP = Date.now(); k.forEach(f => Ag.gonder('pn', D, { to: f })); }
   function kare(dev, d) { kimler().forEach(f => { if (izl[f] === dev) Ag.gonder('kr', { d: dev, e: d }, { to: f, agir: true }); }); }
   /* telefonda */
   function baglan() { if (!LVC.kod) return; hata = ''; Ag.dinle(al); Ag.ac({ rol: 'K', kod: LVC.kod, dev: LVDEV, lan: LVC.lan, ozel: LVC.ozel, yalniz: LVC.yalniz }); sonG = 0; }
-  let sifre = '';
+  let sifre = '', girT = 0;
   function al(m) {
     const d = m.d || {};
     if (m.t === 'kt') {
+      girT = 0;
       if (d.n) { nonce = d.n; if (sifre) Ag.gonder('kg', { h: imza(nonce, LVDEV, sifre) }, { hepsi: true }); else haber(); }
       else if (d.ok) { girdi = true; hata = ''; LVC.km = 1; lvcKaydet(); haber(); } else if (d.ht) { hata = 'Şifre yanlış.'; sifre = ''; girdi = false; haber(); } else if (d.yok) { girdi = false; sonG = 0; haber(); }
     } else if (m.t === 'pn') { D = d; sonD = Date.now(); girdi = true; haber(); }
     else if (m.t === 'kr') Ayna.al(d.d, d.e);
   }
   function haber() { dinleyen.forEach(f => f()); }
-  Tik.ekle(now => { const r = LV && LV.rol(); if (r === 'K' && Ag.acik) { if (now - sonG > (girdi ? 5000 : 3500)) { sonG = now; Ag.gonder('kg', {}, { hepsi: !girdi }); } } else if (r === 'H') gonderPano(false); });
-  return { hAl, kare, baglan, gir(s) { sifre = s; hata = ''; sonG = Date.now(); Ag.gonder('kg', {}, { hepsi: true }); }, yap(a, p) { Ag.gonder('km', { a, p }, { hepsi: true }); }, dinle(f) { dinleyen.push(f); }, cik() { LVC.km = 0; lvcKaydet(); girdi = false; D = null; sifre = ''; Ag.dur(); }, get D() { return D; }, get girdi() { return girdi; }, get hata() { return hata; }, get sonD() { return sonD; } };
+  Tik.ekle(now => { const r = LV && LV.rol(); if (r === 'K' && Ag.acik) { if (girT && now - girT > 9000) { girT = 0; hata = 'Öğretmen bilgisayarından cevap gelmedi. Orada ders başladı mı, sınıf kodu doğru mu?'; haber(); } if (now - sonG > (girdi ? 5000 : 3500)) { sonG = now; Ag.gonder('kg', {}, { hepsi: !girdi }); } } else if (r === 'H') gonderPano(false); });
+  return { hAl, kare, baglan, gir(s) { sifre = s; hata = ''; sonG = girT = Date.now(); Ag.gonder('kg', {}, { hepsi: true }); }, yap(a, p) { Ag.gonder('km', { a, p }, { hepsi: true }); }, dinle(f) { dinleyen.push(f); }, cik() { LVC.km = 0; lvcKaydet(); girdi = false; D = null; sifre = ''; Ag.dur(); }, get D() { return D; }, get girdi() { return girdi; }, get hata() { return hata; }, get sonD() { return sonD; } };
 })();
 
 /* ================= 9) TUVAL: birlikte görülen çizim (ortak tahta, çiz-bulsunlar, resim sergisi) ================= */
@@ -6661,7 +6728,7 @@ const Etk = (() => {
   const TUR = {
     /* ---------- Canlı Yarışma ---------- */
     cyar: {
-      ico: '🏆', ad: 'Canlı Yarışma', ac: 'Soru herkesin ekranında aynı anda çıkar. İkili oturanlar soruları sırayla cevaplar.',
+      ico: '🏆', ad: 'Canlı Yarışma', ac: 'Soru herkesin ekranında aynı anda çıkar. Birlikte oturanlar soruları sırayla cevaplar.',
       form: v => sat('Konu', segE('konu', [['all', 'Karışık']].concat(Object.keys(TOPICS).map(k => [k, TOPICS[k]])), v.konu || 'all')) + sat('Soru sayısı', segE('n', [['5', '5'], ['8', '8'], ['10', '10'], ['15', '15']], v.n || '8')) + sat('Süre', segE('sn', [['15', '15 sn'], ['20', '20 sn'], ['30', '30 sn'], ['45', '45 sn']], v.sn || '30')) + sat('Hız puanı', segE('hiz', [['0', 'Yok (sakin)'], ['1', 'Var']], v.hiz || '0'), 'Yok: doğru bilen herkes eşit puan alır, acele eden olmaz.') + sat('Sonraki soru', segE('oto', [['1', 'Kendiliğinden'], ['0', 'Ben geçireyim']], v.oto || '1')),
       kur(p) {
         const hp = qPool('all'); let pl = qPool(p.konu || 'all'); if (pl.length < 3 && hp.length > pl.length) pl = hp; const l = Deck.take('quiz', pl, q => q.id || q.q, Math.min(+p.n || 8, pl.length)).map(q => { const o = shuffle(q.a.map((t, i) => ({ t: resolveQ(t), ok: i === 0 }))); return { t: q.t, s: resolveQ(q.q), o: o.map(x => x.t), d: o.findIndex(x => x.ok) }; });
@@ -6688,7 +6755,7 @@ const Etk = (() => {
     },
     /* ---------- Birlikte Yazalım ---------- */
     yazi: {
-      ico: '✍️', ad: 'Birlikte Yazalım', ac: 'Aynı satırları herkes yazar. İkili oturanlar satırları sırayla yazar. Yanlış harf ilerletmez.',
+      ico: '✍️', ad: 'Birlikte Yazalım', ac: 'Aynı satırları herkes yazar. Birlikte oturanlar satırları sırayla yazar. Yanlış harf ilerletmez.',
       form: v => sat('Metin', segE('tur', (S.diyanet === '1' ? [['soz', 'Güzel sözler']] : []).concat([['bilisim', 'Bilişim cümleleri'], ['tekerleme', 'Tekerleme'], ['kendi', 'Kendi metnim']]), v.tur || 'bilisim')) + '<textarea class="lvta" data-ef="metin" rows="4" placeholder="Kendi metnin: her satır ayrı yazılır">' + esc(v.metin || '') + '</textarea>' + sat('Satır sayısı', segE('n', [['2', '2'], ['4', '4'], ['6', '6'], ['8', '8']], v.n || '4'), 'Kendi metninde satırların hepsi gelir.') + sat('En çok', segE('dk', [['2', '2 dk'], ['4', '4 dk'], ['6', '6 dk'], ['10', '10 dk']], v.dk || '4')) + sat('Büyük harf', segE('bh', [['0', 'Fark etmez'], ['1', 'Shift ile doğru yazılmalı']], v.bh || '0')),
       kur(p) {
         let l; if (p.tur === 'kendi') l = String(p.metin || '').split('\n'); else if (p.tur === 'soz') l = Deck.take('yazi_soz', SOZLER.filter(z => z[0].length < 74), z => z[0], +p.n || 4).map(z => z[0]); else l = Deck.take('yazi_' + p.tur, YAZI[p.tur] || YAZI.bilisim, null, +p.n || 4);
@@ -6708,7 +6775,7 @@ const Etk = (() => {
     },
     /* ---------- Resim Sergisi ---------- */
     resim: {
-      ico: '🖼️', ad: 'Resim Sergisi', ac: 'Herkes aynı konuyu fareyle çizer, resimler sergi olur. İkili oturanlarda fare süreyle el değiştirir.',
+      ico: '🖼️', ad: 'Resim Sergisi', ac: 'Herkes aynı konuyu fareyle çizer, resimler sergi olur. Birlikte oturanlarda fare süreyle el değiştirir.',
       form: v => sat('Konu', '<input class="lvin" data-ef="konu" maxlength="50" value="' + esc(v.konu || 'Merkezimiz') + '">') + '<div class="lvcips">' + RESIMLER.map(k => '<button type="button" class="btn tiny" data-lv="efYaz" data-ad="konu" data-v="' + esc(k) + '">' + esc(k) + '</button>').join('') + '</div>' + sat('Süre', segE('sn', [['90', '1,5 dk'], ['120', '2 dk'], ['180', '3 dk'], ['300', '5 dk']], v.sn || '120')) + sat('Fare el değiştirsin', segE('dg', [['20', '20 sn'], ['30', '30 sn'], ['45', '45 sn']], v.dg || '30'), 'Yalnız iki kişi oturan bilgisayarlarda.'),
       kur(p) { Object.keys(R).forEach(k => { URL.revokeObjectURL(R[k].u); delete R[k]; }); const at = Date.now() + 2600; H().ep = {}; H().et = { k: 'resim', id: kimlik(), konu: String(p.konu || 'Merkezimiz').slice(0, 50), at, son: at + (+p.sn || 120) * 1000, dg: +p.dg || 30, ph: 'c', al: {}, gz: [], b: null, kl: {} }; },
       al(d, x, m) { const e = H().et; if (!m.bin) return; if (R[d]) URL.revokeObjectURL(R[d].u); R[d] = { b: m.bin, m: x.m, u: URL.createObjectURL(new Blob([m.bin], { type: x.m })) }; e.al[d] = 1; e.kl[d] = [pcNo(d), pcEt(d)]; if (e.ph === 'g') rsYay(d); if (katilan().every(q => e.al[q]) && e.ph === 'c') this.ac_(); Sn.degisti(); },
@@ -7210,9 +7277,22 @@ const Dosya = (() => {
   /* dosyanın değişmemiş hâli: eski kod etiketleri ve programla gelen ilk öğretmen şifresi çıkarılır */
   let tH = null, tO = '';
   function temiz() {
-    if (tH) return tH; const r = /(\bpass: )'[^']*'(, passMem: )/g, h = kes(kes(KAYNAK, BAS + 'window.BA' + '11='), ET);
-    if ((h.match(r) || []).length !== 1) throw new Error('Öğrenci dosyası hazırlanamadı (ilk şifre bulunamadı).'); return tH = h.replace(r, "$1''$2");
+    if (tH) return tH; const r = /(\bpass: )'[^']*'(, passMem: )/g, dene = k => { const h = kes(kes(k, BAS + 'window.BA' + '11='), ET); return (h.match(r) || []).length === 1 ? h.replace(r, "$1''$2") : ''; };
+    const iyi = k => !!k && (/^0+$/.test(OZ) || oz(k) === OZ); let h = dene(KAYNAK); if (!iyi(h)) h = dene(ayikla(KAYNAK));
+    if (!iyi(h)) throw new Error('Bir Chrome eklentisi ya da reklam engelleyici bu sayfanın içine kod eklemiş. Paket bozuk olmasın diye verilmedi. Dark Reader gibi eklentileri bu sayfada kapat, sayfayı yenile, yeniden dene. (Bu dosyayı sen değiştirdiysen dosyadaki OZ satırına bak.)'); return tH = h;
   }
+  /* programın kendi özeti: derlerken yazılır. Sayfa bir harf bile değişmişse tutmaz ve paket verilmez.
+     DİKKAT: bu HTML dosyası elle ya da başka bir yapay zekâyla değiştirilirse OZ 64 tane sıfır yapılmalı (denetim kapanır), yoksa yayın paketi alınamaz */
+  const OZ = '50bdcc60ba8f76d97ef17dcd1fc53d739e8e7a7dac43d25e39ae0f7722b56477', oz = h => ozetle(Kripto.bayt(h.replace(/(\bOZ = ')[0-9a-f]{64}'/, "$1'")));
+  /* eklentilerin sayfa açılırken başa eklediği satırlar atılır (program metnine dokunulmaz; sonuç yine özetle sınanır) */
+  function ayikla(k) {
+    const m = k.indexOf('<meta charset="UTF-8">'), s = k.indexOf(BAS + '\n' + 'const KAYNAK'); if (m < 0 || s < m) return k;
+    let b = k.slice(m, s); b = b.replace(/<style class="darkreader[^>]*>[^<]*<\/style>/g, '').replace(/<meta name="darkreader"[^>]*>/g, '').replace(/ data-darkreader[\w-]*="[^"]*"/g, '').replace(/<script[^>]*src="[^"]*(?:adguard|kaspersky)[^"]*"[^>]*><\/script>/g, '');
+    return '<html lang="tr"><head>\n' + b + k.slice(s);
+  }
+  const saglam = () => { try { temiz(); return ''; } catch (e) { return e.message; } };
+  /* verilen yayın numarasıyla bu programdan çıkması gereken dosya; özeti tutmuyorsa null */
+  function icerik(y, sha) { try { const v = Kripto.bayt(metin(y)); return ozetle(v) === sha ? v : null; } catch (e) { return null; } }
   function no() {
     tO = tO || ozetle(Kripto.bayt(temiz())); const o = LVC.yn; if (o && o.h === tO) return o.y;
     const y = Math.max(Math.floor(Date.now() / 60000), (o ? o.y : 0) + 1, ((LVC.site || {}).y || 0) + 1); LVC.yn = { h: tO, y }; lvcKaydet(); return y;
@@ -7479,7 +7559,7 @@ exit /b 0
   const kurulum = (v, p) => zip([[AD + '.html', v], [BAD + '.bat', bat()], [AYAD + '.txt', ayar(p)]]);
   LVA.dosyaH = () => { if (!LVC.kod) Sn.act.kodYeni({ sessiz: 1 }); dl(AD + '.html', html(), 'text/html;charset=utf-8'); LVC.dh = Date.now(); lvcKaydet(); note('⬇️ Öğrenci dosyası indirildi (İndirilenler klasörü)'); setTimeout(() => Pen.yenile(), 200); };
   LVA.dosyaB = () => { dl(BAD + '.bat', bat(), 'application/octet-stream'); note('⬇️ Başlatıcı indirildi. Öğrenci dosyasıyla aynı klasöre koy.'); };
-  return { html, bat, AD, AYAD, BAD, paket, benimse, ayar, zip, kurulum, ozetle };
+  return { html, bat, AD, AYAD, BAD, paket, benimse, ayar, zip, kurulum, ozetle, saglam, icerik, get oz() { return oz(kes(kes(KAYNAK, BAS + 'window.BA' + '11='), ET).replace(/(\bpass: )'[^']*'(, passMem: )/g, "$1''$2")); } };
 })();
 
 /* ================= 18b) SÜRÜM VE GÜNCELLEME PENCERESİ ================= */
@@ -7492,18 +7572,51 @@ const Guncel = (() => {
   const depo = a => { const m = /^https:\/\/([\w-]+)\.github\.io\/([\w.-]+)\/$/i.exec(a || ''); return m ? m[1] + '/' + m[2] : ''; };
   function cek(u, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(u, { cache: 'no-store', signal: c.signal }).then(r => { if (!r.ok) { const e = new Error('http'); e.kod = r.status; throw e; } return r.arrayBuffer(); }).then(b => { clearTimeout(t); return new Uint8Array(b); }, e => { clearTimeout(t); throw e; }); }
   let mesgul = false, son = [];
+  const bin = n => Number(n).toLocaleString('tr-TR'), boy = b => bin(b.length) + ' bayt, SHA-256 ' + Dosya.ozetle(b);
+  /* GitHub deposundaki dosyanın kendisi: sayfa olarak değil veri olarak gelir, reklam engelleyici buna dokunmaz */
+  async function depoDosya(a, j) {
+    const d = depo(a); if (!d) return null;
+    try { const oku = async u => JSON.parse(Kripto.yazi(await cek(u, 40000))), l = await oku('https://api.github.com/repos/' + d + '/contents/'), x = l.find(q => q.name === 'ogrenci.html'), g = await oku('https://api.github.com/repos/' + d + '/git/blobs/' + x.sha), s = atob(g.content.replace(/\s/g, '')), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return { b, ok: b.length === +j.boyut && Dosya.ozetle(b) === j.sha256 }; } catch (e) { return null; }
+  }
+  /* gelen dosya, doğrusuna satır eklenmiş hâli mi? ek: eklenen parçalar; saf: ekler çıkarılınca birebir aynı */
+  function fark(b, g) {
+    let i = 0, k = 0; const ek = [], koy = (x, y) => { while (x > 0 && y > x && b[x] !== 60 && b[x - 1] === b[y - 1]) { x--; y--; } ek.push([x, y]); };
+    while (k < g.length) {
+      if (i < b.length && b[i] === g[k]) { i++; k++; continue; }
+      const n = Math.min(64, g.length - k); let p = -1; for (let q = i + 1, son = Math.min(b.length - n, i + 600000); q <= son; q++) { let t = 0; while (t < n && b[q + t] === g[k + t]) t++; if (t === n) { p = q; break; } }
+      if (p < 0 || ek.length > 30) return { saf: false, ek, yer: k }; koy(i, p); i = p;
+    }
+    if (i < b.length) ek.push([i, b.length]); return { saf: true, ek };
+  }
+  const kimYapti = t => /adguard/i.test(t) ? 'AdGuard' : /kaspersky/i.test(t) ? 'Kaspersky' : /darkreader/i.test(t) ? 'Dark Reader' : '';
+  /* dosya tutmuyorsa nedenini bulur: ayrı yayınlar mı, bu tarayıcı mı değiştiriyor, yoksa sitedeki dosya mı bozuk */
+  async function incele(a, j, b, ad) {
+    const d = ['Beklenen: ' + bin(j.boyut) + ' bayt, SHA-256 ' + j.sha256, 'Bu tarayıcıya gelen: ' + boy(b)], y = (/<!--BA-(\d+)-->/.exec(Kripto.yazi(b.subarray(0, 2000))) || [])[1];
+    if (y && +y !== +j.yayin) return { l: [[0, ad + 'iki dosya ayrı yayınlardan kalma. Az önce yüklediysen 10 dakika sonra yine bak. Sürerse ikisini birlikte yeniden yükle.', d.concat('Yayın numarası: surum.json ' + j.yayin + ', ogrenci.html ' + y)]] };
+    let g = Dosya.icerik(+j.yayin, j.sha256), dp = null; if (!g) { dp = await depoDosya(a, j); if (dp && dp.ok) g = dp.b; }
+    if (!g) return { l: [[0, dp ? 'GitHub’daki iki dosya birbirini tutmuyor. İkisini aynı paketten, birlikte yeniden yükle.' : ad + 'iki dosya birbirini tutmuyor. Az önce yüklediysen 10 dakika sonra yine bak. Sürerse ikisini birlikte yeniden yükle. Bu sırada bilgisayarlar eldeki sürümle açılır.', d]] };
+    const f = fark(b, g), t = f.ek.map(e => Kripto.yazi(b.subarray(e[0], e[1])).replace(/\s+/g, ' ').trim()), top = f.ek.reduce((s, e) => s + e[1] - e[0], 0), kim = kimYapti(t.join(' '));
+    t.slice(0, 3).forEach(x => d.push('Araya giren: ' + (x.length > 220 ? x.slice(0, 220) + '…' : x)));
+    if (f.saf) return { b: g, l: [[2, 'Bu bilgisayarda ' + (kim ? '<b>' + kim + '</b>' : 'bir reklam engelleyici ya da antivirüs') + ', tarayıcıya gelen sayfanın içine ' + bin(top) + ' bayt ekliyor. Eklenen satırlar çıkarılınca dosya birebir doğru çıktı, yani sitedeki dosyan sağlam. İstersen ' + (kim || 'o programda') + (kim ? '’da' : '') + ' <b>' + esc(a.replace(/^https:\/\//, '').split('/')[0]) + '</b> adresini istisnaya ekle.', d]] };
+    d.push('İlk ayrılan yer: ' + bin(f.yer) + '. bayt');
+    dp = dp || await depoDosya(a, j);
+    if (dp && !dp.ok) return { l: [[0, 'GitHub’daki iki dosya birbirini tutmuyor. İkisini aynı paketten, birlikte yeniden yükle.', d]] };
+    return { l: [[0, (dp ? 'GitHub’daki dosyan doğru, ama bu tarayıcıya değişmiş geliyor.' : 'Bu tarayıcıya gelen dosya, yayınladığın dosyayla aynı değil.') + ' Reklam engelleyici ya da antivirüs değiştiriyor olabilir: onu bu site için kapatıp yine bak.' + (dp ? '' : ' Sürerse iki dosyayı birlikte yeniden yükle.'), d]] };
+  }
   async function bak(a, q) {   /* q: ['Sitede ', 'Siteye '] */
-    const l = [], ad = q[0], ek = '?' + Date.now(), P = Dosya.paket(); let j = null, b = null;
+    const l = [], ad = q[0], ek = '?' + Date.now(); let j = null, b = null, P = null, ekl = []; try { P = Dosya.paket(); } catch (e) {}
     try { j = JSON.parse(Kripto.yazi(await cek(a + 'surum.json' + ek, 9000))); } catch (e) { return { l: [[0, e.kod === 404 ? ad + 'henüz sürüm yok. İki dosyayı yükledikten sonra birkaç dakika bekle.' : e instanceof SyntaxError ? ad + 'surum.json bozuk. İki dosyayı yeniden yükle.' : q[1] + 'ulaşılamadı. İnternetini kontrol et.']] }; }
     try { b = await cek(a + 'ogrenci.html' + ek, 40000); } catch (e) { l.push([0, ad + (e.kod === 404 ? 'ogrenci.html yok. İki dosyayı birlikte yükle.' : 'öğrenci dosyası indirilemedi.')]); }
     if (b) {
       const t = Kripto.yazi(b);
-      if (LVC.kod && t.indexOf(LVC.kod) >= 0 || t.indexOf('<scr' + 'ipt>window.BA' + '11=') >= 0) l.push([0, 'DİKKAT: ' + ad + 'sınıf kodu olan bir dosya duruyor. Yayın paketindeki dosyayla değiştir, sonra Bağlantı penceresinden sınıf kodunu yenile.']);
-      else if (b.length !== +j.boyut || Dosya.ozetle(b) !== j.sha256) l.push([0, ad + 'iki dosya birbirini tutmuyor. Az önce yüklediysen 10 dakika sonra yine bak. Sürerse ikisini birlikte yeniden yükle. Bu sırada bilgisayarlar eldeki sürümle açılır.']);
-      else if (j.yayin === P.y && j.sha256 === P.z || Dosya.benimse(+j.yayin, j.sha256)) l.push([1, ad + 'V' + j.surum + ' hazır. Atölye bilgisayarları bir sonraki açılışta bu sürüme geçer.']);
+      if (LVC.kod && t.indexOf(LVC.kod) >= 0 || t.indexOf('<scr' + 'ipt>window.BA' + '11=') >= 0) { l.push([0, 'DİKKAT: ' + ad + 'sınıf kodu olan bir dosya duruyor. Yayın paketindeki dosyayla değiştir, sonra Bağlantı penceresinden sınıf kodunu yenile.']); return { l, j }; }
+      if (b.length !== +j.boyut || Dosya.ozetle(b) !== j.sha256) { const r = await incele(a, j, b, ad); if (!r.b) return { l: l.concat(r.l), j }; ekl = r.l; }
+      if (P && j.yayin === P.y && j.sha256 === P.z || P && Dosya.benimse(+j.yayin, j.sha256)) l.push([1, ad + 'V' + j.surum + ' hazır. Atölye bilgisayarları bir sonraki açılışta bu sürüme geçer.']);
+      else if (!P) l.push([1, ad + 'V' + j.surum + ' var ve iki dosya birbirini tutuyor.']);
       else if (j.yayin === P.y) l.push([0, ad + 'duran dosya elindekiyle aynı değil. Yayın paketini yeniden indirip iki dosyayı birlikte yükle.']);
       else if (j.yayin < P.y) l.push([0, ad + 'hâlâ V' + j.surum + ' var. Elindeki V' + SURUM + ' henüz yayında değil.']);
       else l.push([0, ad + 'V' + j.surum + ' var ve elindekinden sonra yayınlanmış. Elindeki dosya eski olabilir.']);
+      ekl.forEach(x => l.push(x));
     }
     return { l, j };
   }
@@ -7525,8 +7638,8 @@ const Guncel = (() => {
   let adrA = false; LVA.adrAc = () => { adrA = !adrA; Pen.yenile(); };
   function pencere() {
     const a = adr(), s = LVC.site, g = depo(a[0]);
-    return '<div class="bagk gnk"><div><small>Elindeki dosya</small><b>V' + SURUM + '</b></div><div><small>Sitede' + (s ? ', ' + gun(s.t) : '') + '</small><b>' + (s && s.s ? 'V' + esc(s.s) : '–') + '</b></div><button class="btn small" data-lv="siteBak">' + (mesgul ? '⏳ Bakılıyor…' : 'Siteye bak') + '</button></div>' + son.map(x => '<p class="' + (x[0] ? 'gnok' : 'lvuy') + '">' + (x[0] ? '✅ ' : '⚠️ ') + esc(x[1]) + '</p>').join('') +
-      '<h4>Yeni sürümü yayınla</h4><ol class="pnol"><li>Yayın paketini indir. <button class="btn small primary" data-lv="yayinZ">⬇️ Yayın paketi (.zip)</button></li><li>ZIP’e sağ tıkla, <b>Tümünü ayıkla</b> de. İki dosya çıkar: <b>ogrenci.html</b> ve <b>surum.json</b>. Adlarını değiştirme.</li><li>' + (g ? '<a href="https://github.com/' + esc(g) + '/upload/main" target="_blank" rel="noopener">GitHub yükleme sayfasını aç</a>' : 'Sitenin yükleme sayfasını aç') + ', iki dosyayı birlikte sayfaya sürükle, alttaki <b>Commit changes</b> düğmesine bas.</li><li>Birkaç dakika sonra <b>Siteye bak</b>’a bas. “Hazır” yazınca iş biter; bilgisayarlar sonraki açılışta kendileri günceller.</li></ol><p class="hint2">Bu pakette sınıf kodu, şifre ve öğrenci bilgisi yoktur.</p>' +
+    return '<div class="bagk gnk"><div><small>Elindeki dosya</small><b>V' + SURUM + '</b></div><div><small>Sitede' + (s ? ', ' + gun(s.t) : '') + '</small><b>' + (s && s.s ? 'V' + esc(s.s) : '–') + '</b></div><button class="btn small" data-lv="siteBak">' + (mesgul ? '⏳ Bakılıyor…' : 'Siteye bak') + '</button></div>' + son.map(x => '<p class="' + (x[0] === 1 ? 'gnok' : x[0] ? 'gnbil' : 'lvuy') + '">' + (x[0] === 1 ? '✅ ' : x[0] ? 'ℹ️ ' : '⚠️ ') + (x[0] === 2 ? x[1] : esc(x[1])) + '</p>' + (x[2] ? '<div class="gndt">' + x[2].map(q => '<div>' + esc(q) + '</div>').join('') + '</div>' : '')).join('') +
+      '<h4>Yeni sürümü yayınla</h4>' + (Dosya.saglam() ? '<p class="lvuy">⚠️ ' + esc(Dosya.saglam()) + '</p>' : '') + '<ol class="pnol"><li>Yayın paketini indir. <button class="btn small primary" data-lv="yayinZ">⬇️ Yayın paketi (.zip)</button></li><li>ZIP’e sağ tıkla, <b>Tümünü ayıkla</b> de. İki dosya çıkar: <b>ogrenci.html</b> ve <b>surum.json</b>. Adlarını değiştirme.</li><li>' + (g ? '<a href="https://github.com/' + esc(g) + '/upload/main" target="_blank" rel="noopener">GitHub yükleme sayfasını aç</a>' : 'Sitenin yükleme sayfasını aç') + ', iki dosyayı birlikte sayfaya sürükle, alttaki <b>Commit changes</b> düğmesine bas.</li><li>Birkaç dakika sonra <b>Siteye bak</b>’a bas. “Hazır” yazınca iş biter; bilgisayarlar sonraki açılışta kendileri günceller.</li></ol><p class="hint2">Bu pakette sınıf kodu, şifre ve öğrenci bilgisi yoktur.</p>' +
       '<h4>Atölye bilgisayarını kur <small>(her bilgisayarda bir kez)</small></h4><ol class="pnol"><li>O bilgisayarda Chrome’u aç, adrese <b>' + esc(kisaAdr()) + '</b> yaz.</li><li>Sağ üstte <b>Sınıfa bağlan</b>’a bas. Sınıf kodunu' + (LVC.kod ? ' (<b>' + kodYaz(LVC.kod) + '</b>)' : '') + ' yaz, <b>Kurulum paketini indir</b> de.</li><li>ZIP’e sağ tıkla, <b>Özellikler</b>’i aç, en altta <b>Engellemeyi Kaldır</b>’ı işaretle, Tamam de. (Yapmazsan Windows her açılışta izin sorar.)</li><li>ZIP’i ayıkla. Çıkan üç dosyayı <b>Belgeler</b>’e koy, <b>Ders Modu - Tam Ekran</b>’a çift tıkla.</li></ol><p class="hint2">O bilgisayarda internet yoksa aynı paketi buradan alıp flaş bellekle taşı. İçinde sınıf kodu vardır, internete koyma.</p><div class="row sol"><button class="btn small" data-lv="kurZ">⬇️ Atölye paketi (.zip)</button></div>' +
       '<button class="btn tiny gel" data-lv="adrAc">' + (adrA ? '▲' : '▼') + ' Site adresi</button>' + (adrA ? '<div class="lvrow"><span>Adres</span><input class="lvin" id="gnA" maxlength="160" placeholder="' + SITE0 + '" value="' + esc(a[0]) + '"></div><div class="lvrow"><span>Yedek adres</span><input class="lvin" id="gnB" maxlength="160" placeholder="boş kalabilir" value="' + esc(a[1]) + '"><small>İlk adres açılmazsa bilgisayarlar buna bakar. İki adrese de aynı iki dosyayı yükle.</small></div><div class="row sol"><button class="btn small" data-lv="adrK">Kaydet</button></div><p class="hint2">Kurulmuş bilgisayarlar adresi kendi klasörlerindeki “' + Dosya.AYAD + '.txt” dosyasından okur; adres değişirse o dosyayı da düzelt.</p>' : '');
   }
@@ -7535,8 +7648,8 @@ const Guncel = (() => {
   const webH = ileri => webde() && (!TOUCH || ileri) ? '<h4>Bu bilgisayara kur</h4><ol class="pnol"><li>Kodu yukarıya yaz, paketi indir. <button class="btn small" data-lv="webKur">⬇️ Kurulum paketini indir</button></li><li>ZIP’e sağ tıkla, <b>Özellikler</b>’i aç, en altta <b>Engellemeyi Kaldır</b>’ı işaretle, Tamam de.</li><li>ZIP’i ayıkla. Çıkan üç dosyayı <b>Belgeler</b>’e koy, <b>' + Dosya.BAD + '</b>’a çift tıkla.</li></ol><p class="hint2">Kod internete gönderilmez, yalnız bu paketin içine yazılır.</p>' : '';
   LVA.webKur = async () => {
     const v = kodTemiz(($('#bgK') || {}).value) || LVC.kod; if (v.length !== 12) { note('Önce 12 rakamlı sınıf kodunu yaz.'); return; } note('⏳ Hazırlanıyor…');
-    try { const a = location.href.split(/[?#]/)[0], k = a.replace(/[^\/]*$/, ''), b = await cek(a + '?' + Date.now(), 40000), t = Kripto.yazi(b.subarray(0, 40)); if (t.indexOf('<!--BA' + '-') !== 0) throw new Error('dosya'); dl('Oyun Merkezi Kurulum.zip', Dosya.kurulum(b, { kod: v, adr: [k, ''] }), 'application/zip'); note('⬇️ Kurulum paketi indirildi. ZIP’i ayıkla, üç dosyayı aynı klasöre koy.'); }
-    catch (e) { note('⚠️ Paket hazırlanamadı. İnternetini kontrol edip yeniden dene.'); }
+    try { const a = location.href.split(/[?#]/)[0], k = a.replace(/[^\/]*$/, ''), j = JSON.parse(Kripto.yazi(await cek(k + 'surum.json?' + Date.now(), 9000))); let b = await cek(a + '?' + Date.now(), 40000); if (b.length !== +j.boyut || Dosya.ozetle(b) !== j.sha256) b = Dosya.icerik(+j.yayin, j.sha256) || ((await depoDosya(k, j)) || {}); if (b.ok) b = b.b; if (!(b instanceof Uint8Array)) throw new Error('dosya'); dl('Oyun Merkezi Kurulum.zip', Dosya.kurulum(b, { kod: v, adr: [k, ''] }), 'application/zip'); note('⬇️ Kurulum paketi indirildi. ZIP’i ayıkla, üç dosyayı aynı klasöre koy.'); }
+    catch (e) { if (e.message === 'dosya') note('⚠️ İnen dosya doğrulanamadı, paket verilmedi. Reklam engelleyiciyi bu site için kapat ya da site yeni yüklendiyse 10 dakika bekle, sonra yeniden dene.', 9000); else note('⚠️ Paket hazırlanamadı. İnternetini kontrol edip yeniden dene.', 5000); }
   };
   const kisaAdr = () => { const a = adr(); return (a[0] || a[1]).replace(/^https:\/\//, '') + 'ogrenci.html'; };
   return { pencere, webH, DURUM, adrDuz, kisaAdr };
@@ -7576,7 +7689,7 @@ const Pano = (() => {
     const oyn = g ? g.ico + ' ' + esc(g.name) : '', sk = p.c ? '<b>' + p.c[0] + '</b> ' + (GAMES[p.g] ? olcu(GAMES[p.g]).u : '') + (p.c[1] != null ? ', ' + p.c[1] + ' sn' : '') : '';
     if (!p.a) { c = 'kop'; t = p.kp === 'kapali' ? '🚪 Sayfa kapalı' : '📡 Bağlantı yok' + (p.s > 12 ? ', ' + sureS(p.s) : ''); }
     else if (p.aw && !gz) { c = 'kac'; t = '⚠️ Ayrıldı: ' + esc(p.aw[0]) + ', ' + p.aw[1] + ' sn'; } else if (p.kl) { c = 'kil'; t = '🔒 Kilitli'; }
-    else if (D.st.kl) { c = ''; t = '👀 Ekran kapalı'; } else if (D.st.gs) t = '🖥️ Seni izliyor'; else if (p.kp === 'otur' || !p.w.length && +D.st.os !== 2) { c = 'otu'; t = '🪑 İsim seçilmedi'; }
+    else if (D.st.kl) { c = ''; t = '👀 Ekran kapalı'; } else if (D.st.gs) t = '🖥️ Seni izliyor'; else if (!p.w.length && +D.st.os !== 2) { c = 'otu'; t = '🪑 İsim seçilmedi'; }
     else if (p.bt) { c = 'bit'; t = '✅ Bitirdi: ' + p.bt.map(r => (p.bt.length > 1 ? esc(kisa(r[1])) + ' ' : '') + '<b>' + r[2] + '</b>').join(', '); }
     else if (p.oy) { c = 'oyn'; const kim = p.cs && p.w.length > 1 ? (p.w.find(x => x[0] === p.cs) || [])[1] : ''; t = '<span>' + oyn + '</span><span>' + (p.oy === 2 ? '⏸️ ' : '') + sk + (kim ? ', ' + esc(kisa(kim)) : '') + '</span>'; } else if (g) { c = 'oyn'; t = '<span>' + oyn + '</span><span>Hazırlanıyor</span>'; }
     else if (D.et) t = D.et.ico + ' Etkinlikte'; else if (p.kp === 'serbest') t = '🧭 Serbest'; else t = '⏳ Bekliyor';
@@ -7608,6 +7721,8 @@ const Pano = (() => {
   function acik() {
     const x = D.st, uy = []; if (D.ts) uy.push('🧪 Test modu açık: hiçbir sonuç kaydedilmiyor. <button class="btn tiny" data-lv="testKapat">Kapat</button>');
     if (!kum()) { const d = Ag.durum(), ac_ = d.l.filter(y => y.durum === 'acik').length; if (!ac_ && !d.p && !d.b) uy.push('📡 İnternet yolu aranıyor… Hiçbiri açılmazsa: ' + '<button class="btn tiny" data-lv="pnW" data-w="bag">🔗 Bağlantı</button>'); } else if (Date.now() - Kum.sonD > 12000) uy.push('📡 Öğretmen bilgisayarından haber alınamıyor…');
+    (D.ad || []).forEach(a => uy.push('🙋 <b>' + a.no + ' numara:</b> “' + esc(a.n) + '” listede yok.' + (a.u ? ' ⚠️ ' + esc(a.u) : '') + ' <span class="yokd">' + (a.u ? '' : dg('Listeye ekle', 'adEkle', { d: a.d, i: a.i }, 'primary')) + a.b.map(s => dg('Bu, ' + esc(s[1]), 'adEkle', { d: a.d, i: a.i, id: s[0] })).join('') + pw('Düzelt', 'yok', '', { d: a.d, i: a.i }) + dg('Sil', 'adSil', { d: a.d, i: a.i }) + '</span>'));
+    { const pa = D.pc.filter(p => p.a), ayk = D.ks.filter(s => s.a === 'in' && !s.p).length; if (+x.os !== 2 && ayk && pa.length && yerSay(x.cf) < 3 && pa.every(p => p.w.length >= yerSay(x.cf))) uy.push('🪑 Bütün yerler doldu, ' + ayk + ' çocuk ayakta. ' + dg('Bir bilgisayara ' + (yerSay(x.cf) + 1) + ' kişi otursun', 'ayar', { k: 'cf', v: +x.cf + 1 }, 'primary')); }
     const sol = '<nav class="pnbar">' + dg((x.kl ? '🔓 Ekranları aç' : '👀 Gözler öğretmende') + (kum() ? '' : ' <kbd>F8</kbd>'), 'kilit', null, x.kl ? 'ackl' : 'kitle') +
       (D.pl.l.length ? '<span class="pnplan">' + (D.pl.i < D.pl.l.length ? dg('▶ ' + esc(D.pl.l[D.pl.i]), 'planGit', {}, 'primary', 'Plandaki sıradaki adımı başlatır') + '<small>Planda sıradaki: ' + (D.pl.i + 1) + ' / ' + D.pl.l.length + '</small>' : '<small>Plan tamamlandı</small>') + '</span>' : '') +
       pw('🚀 Oyun gönder', 'oyun', 'ana') + pw('👥 Ortak etkinlik', 'etk', 'ana') + (kum() ? '' : pw('🖥️ Ekran göster', 'goster')) + pw('🧭 Serbest çalışma', 'serbest') + dg('⏳ Beklet', 'bekle', null, '', 'Ne açıksa bitirir, bilgisayarları bekleme ekranına alır') + '<hr>' +
@@ -7623,6 +7738,8 @@ const Pano = (() => {
   LVA.kmGir = () => { const v = ($('#kmSif') || {}).value; if (v) Kum.gir(v); }; LVA.kmCik = () => { Kum.cik(); go('home'); chip(); };
 
   /* ---------- pencereler ---------- */
+  const burada = () => D.ks.filter(s => s.a === 'in' || s.p).length, yerler = () => D.pc.filter(p => p.a).length * yerSay(D.st.cf);
+  const yerOzet = () => { const b = burada(), y = yerler(), n = D.pc.filter(p => p.a).length; return n ? b + ' çocuk, ' + n + ' bilgisayarda ' + y + ' yer.' + (b > y ? ' ⚠️ ' + (b - y) + ' çocuğa yer yok.' : '') : ''; };
   const OY = () => Object.assign({ g: 'keys', o: {}, sn: 45, tr: 1, md: 'calis', hd: '', kim: null, tkN: 2 }, LVC.go || {}); let oy = null, cur = {}, etK = '';
   function ac(w, p) {
     p = p || {}; cur = p; const W = PEN[w]; if (!W) return; if (w === 'oyun') { oy = OY(); oy.kim = p.d ? [p.d] : null; } if (w === 'etk') etK = p.k || '';
@@ -7636,7 +7753,7 @@ const Pano = (() => {
         const AC = { calis: 'Herkes kendi seviyesinde çalışır, puan sıralaması gösterilmez.', hedef: 'Bütün sınıf tek takımdır; puanlar toplanıp ortak hedefe ulaşılır. Kimse kaybetmez.', yaris: 'Bitince ilk üç derece kürsüye çıkar; eşit puan eşit madalyadır. Diğerleri yalnız kendi gelişimini görür.', takim: 'Tek ve çift numaralı bilgisayarlar iki takım olur; kişi başı ortalama karşılaştırılır.' };
         return '<div class="ogl">' + META.filter(m => m.id !== 'ciz').map(m => '<button data-lv="oyG" data-g="' + m.id + '" class="' + (oy.g === m.id ? 'sel' : '') + '" style="' + renkStil(m.id) + '"><i>' + resimHTML(m.id) + '</i><b>' + m.name + '</b></button>').join('') + '</div>' +
           oyOpt(g).map(o => st(o.label, '<div class="seg">' + o.choices.map(c => '<button data-lv="oyO" data-n="' + o.name + '" data-v="' + esc(c[0]) + '" class="' + ((oy.o[o.name] || o.def) === c[0] ? 'sel' : '') + '">' + c[1] + '</button>').join('') + '</div>')).join('') +
-          (sq ? st('Kişi başı', '<div class="seg">' + [30, 45, 60, 90, 120].map(v => '<button data-lv="oyA" data-n="sn" data-v="' + v + '" class="' + (+oy.sn === v ? 'sel' : '') + '">' + (v < 120 ? v + ' sn' : '2 dk') + '</button>').join('') + '</div>') + st('Tur', '<div class="seg">' + [1, 2, 3].map(v => '<button data-lv="oyA" data-n="tr" data-v="' + v + '" class="' + (+oy.tr === v ? 'sel' : '') + '">' + v + '</button>').join('') + '</div>', 'Toplam yaklaşık ' + fmtS((+oy.sn + 12) * ks * oy.tr * 1000) + (ks > 1 ? ' (ikili oturanlar sırayla oynar)' : '')) : '') +
+          (sq ? st('Kişi başı', '<div class="seg">' + [30, 45, 60, 90, 120].map(v => '<button data-lv="oyA" data-n="sn" data-v="' + v + '" class="' + (+oy.sn === v ? 'sel' : '') + '">' + (v < 120 ? v + ' sn' : '2 dk') + '</button>').join('') + '</div>') + st('Tur', '<div class="seg">' + [1, 2, 3].map(v => '<button data-lv="oyA" data-n="tr" data-v="' + v + '" class="' + (+oy.tr === v ? 'sel' : '') + '">' + v + '</button>').join('') + '</div>', 'Toplam yaklaşık ' + fmtS((+oy.sn + 12) * ks * oy.tr * 1000) + (ks > 1 ? ' (birlikte oturanlar sırayla oynar)' : '')) : '') +
           st('Nasıl', '<div class="seg">' + M.map(m => '<button data-lv="oyA" data-n="md" data-v="' + m[0] + '" class="' + (oy.md === m[0] ? 'sel' : '') + '">' + m[1] + '</button>').join('') + '</div>', AC[oy.md]) + (oy.md === 'hedef' ? st('Hedef', '<input class="lvin kisa" id="oyHd" type="number" min="1" placeholder="Otomatik" value="' + esc(oy.hd || '') + '">', 'Boş bırakırsan çocukların kendi ortalamasına göre ayarlanır.') : '') +
           st('Kime', '<div class="pnkim"><button data-lv="oyK" data-d="" class="' + (!oy.kim ? 'sel' : '') + '">Herkese</button>' + D.pc.filter(p => p.a).map(p => '<button data-lv="oyK" data-d="' + p.d + '" class="' + (oy.kim && oy.kim.indexOf(p.d) >= 0 ? 'sel' : '') + '" title="' + p.w.map(x => esc(x[1])).join(', ') + '">' + p.no + '</button>').join('') + '</div>', oy.kim ? 'Sadece seçtiğin bilgisayarlara gider; diğerleri yaptığına devam eder.' : '') +
           '<div class="lvalt"><button class="btn primary big2" data-lv="oyGo">Gönder</button>' + (oy.kim ? '' : '<button class="btn" data-lv="oyPl">Plana ekle</button>') + '</div>';
@@ -7650,14 +7767,15 @@ const Pano = (() => {
     },
     goster: { b: 'Bütün ekranlarda göster', h: () => '<div class="egrid iki"><button data-lv="gsEkran"><i>🖥️</i><b>Ekranımı göster</b><span>Paint, Word, internet… Bilgisayarında ne yaparsan herkesin ekranında görünür. Tarayıcı “hangi ekran?” diye sorar.</span></button><button data-lv="gsTahta"><i>🖊️</i><b>Ortak tahta</b><span>Yaz, çiz; herkes önündeki ekranda görür. F klavye şeması da hazır.</span></button></div>' },
     serbest: { b: 'Serbest çalışma', h: () => '<p>Çocuklar yalnızca seçtiğin oyunlar arasından istediğini oynar. Hız farkını kapatmak ya da ödül için iyidir.</p><div class="ogl">' + META.filter(m => m.id !== 'ciz').map(m => '<button data-lv="sbS" data-g="' + m.id + '" class="' + (sb.indexOf(m.id) >= 0 ? 'sel' : '') + '" style="' + renkStil(m.id) + '"><i>' + resimHTML(m.id) + '</i><b>' + m.name + '</b></button>').join('') + '</div><div class="lvalt"><button class="btn primary big2" data-lv="sbGo"' + (sb.length ? '' : ' disabled') + '>Aç</button></div>' },
+    yok: { b: 'Listede olmayan çocuk', h: () => { const a = D.ad && D.ad.find(x => x.i === cur.i); return a ? '<p><b>' + a.no + ' numarada</b> bu ad yazıldı. Yanlışsa düzelt, sonra ekle.</p>' + (a.u ? '<p class="lvuy">⚠️ ' + esc(a.u) + '</p>' : '') + '<div class="row sol"><input class="lvin" id="yokD" maxlength="30" value="' + esc(a.n) + '"><button class="btn primary" data-lv="yokEk">Ekle</button></div>' : '<p>Bu çocuk eklendi ya da silindi.</p>'; } },
     mesaj: { b: () => (cur.d ? (D.pc.find(p => p.d === cur.d) || {}).no + ' numaraya mesaj' : 'Herkese mesaj'), h: () => '<div class="lvcips">' + [['👏', 'Harika gidiyorsunuz!'], ['🤫', 'Biraz daha sessiz olalım.'], ['🐢', 'Acele etme, doğru yapmak önemli.'], ['👉', 'Ekrana bak, klavyeye değil.'], ['🖐️', 'Parmaklarını temel sıraya koy.'], ['🔄', 'Arkadaşınla sıra değiştir.'], ['💾', 'Çalışmanı kaydetmeyi unutma.'], ['⏰', 'Son 1 dakika!']].map(m => '<button class="btn tiny" data-lv="msG" data-i="' + m[0] + '" data-m="' + esc(m[1]) + '">' + m[0] + ' ' + esc(m[1]) + '</button>').join('') + '</div><div class="row"><input class="lvin" id="msT" maxlength="140" placeholder="Ya da kendin yaz…"><button class="btn primary" data-lv="msG">Gönder</button></div><p class="hint2">Mesaj oyunun üstünde küçük bir balonda görünür, oyunu durdurmaz.</p>' },
     otur: {
       b: 'Oturma düzeni', genis: true, h() {
         const ot = {}; D.pc.forEach(p => p.w.forEach(x => ot[x[0]] = 1)); const ac_ = D.ks.filter(s => !ot[s.id] && s.a !== 'gone' && s.a !== 'absent'), sec = d => '<select class="lvsel" data-otur="' + d + '"><option value="">+ ekle</option>' + ac_.map(s => '<option value="' + s.id + '">' + esc(s.n) + '</option>').join('') + '</select>';
-        return st('Kim yerleştirsin', sg('ayar', 'os', [[1, 'Çocuk adını seçsin'], [0, 'Ben yerleştireyim'], [2, 'İsimsiz']], D.st.os), +D.st.os === 2 ? '⚠️ İsimsizde kayıt tutulmaz.' : '') + st('Bir bilgisayarda', sg('ayar', 'cf', [[1, 'En çok 2 kişi'], [0, '1 kişi']], D.st.cf)) +
+        return st('Kim yerleştirsin', sg('ayar', 'os', [[1, 'Çocuk adını seçsin'], [0, 'Ben yerleştireyim'], [2, 'İsimsiz']], D.st.os), +D.st.os === 2 ? '⚠️ İsimsizde kayıt tutulmaz.' : '') + st('Bir bilgisayarda', sg('ayar', 'cf', [[0, '1 kişi'], [1, 'En çok 2 kişi'], [2, 'En çok 3 kişi']], D.st.cf), yerOzet()) +
           st('Kendin dağıt', dg('Karışık', 'esle', { md: 'karisik' }, '', 'Geçen dersteki eşlerden farklı') + dg('Usta ile çırak', 'esle', { md: 'usta' }) + dg('Denk seviyeler', 'esle', { md: 'denk' }) + dg('Geçen dersteki gibi', 'esle', { md: 'gecen' }) + dg('Boşalt', 'bosalt')) +
-          '<div class="otl">' + D.pc.map(p => '<div data-k="' + p.d + '" class="' + (p.a ? '' : 'kop') + '"><b>' + p.no + '</b><span>' + p.w.map(x => '<em>' + esc(x[1]) + ' ' + dg('×', 'pcotur', { d: p.d, w: p.w.filter(y => y[0] !== x[0]).map(y => y[0]) }, 'xx') + '</em>').join('') + '</span>' + (p.w.length < (+D.st.cf ? 2 : 1) && ac_.length ? sec(p.d) : '') + '</div>').join('') + '</div>' +
-          (ac_.length ? '<p><b>Oturmayanlar:</b> ' + ac_.map(s => esc(s.n)).join(', ') + '</p>' : '') + '<div class="row sol">' + dg('Yoklamayı oturanlara göre al', 'yoklama') + '<input class="lvin kisa2" id="otYeni" maxlength="30" placeholder="Listede yok mu? Adını yaz"><button class="btn small" data-lv="otEkle">Ekle</button></div>' +
+          '<div class="otl">' + D.pc.map(p => '<div data-k="' + p.d + '" class="' + (p.a ? '' : 'kop') + '"><b>' + p.no + '</b><span>' + p.w.map(x => '<em>' + esc(x[1]) + ' ' + dg('×', 'pcotur', { d: p.d, w: p.w.filter(y => y[0] !== x[0]).map(y => y[0]) }, 'xx') + '</em>').join('') + '</span>' + (p.w.length < yerSay(D.st.cf) && ac_.length ? sec(p.d) : '') + '</div>').join('') + '</div>' +
+          (ac_.length ? '<p><b>Oturmayanlar:</b> ' + ac_.map(s => esc(s.n)).join(', ') + '</p>' : '') + '<div class="row sol">' + dg('Yoklamayı oturanlara göre al', 'yoklama') + '<input class="lvin kisa2" id="otYeni" maxlength="30" placeholder="Listede yok mu? Adını yaz ya da liste yapıştır"><button class="btn small" data-lv="otEkle">Ekle</button></div>' +
           '<div class="lvrow"><span>Yan yana oturmasın</span>' + D.ay.map(k => { const a = k.split('|').map(id => (D.ks.find(s => s.id === id) || {}).n || '?'); return '<em class="ayr">' + esc(a[0]) + ' ↔ ' + esc(a[1]) + ' ' + dg('×', 'ayri', { a: k.split('|')[0], b: k.split('|')[1] }, 'xx') + '</em>'; }).join('') + '<select class="lvsel" id="ayA"><option value="">Kim</option>' + D.ks.map(s => '<option value="' + s.id + '">' + esc(s.n) + '</option>').join('') + '</select><select class="lvsel" id="ayB"><option value="">Kiminle</option>' + D.ks.map(s => '<option value="' + s.id + '">' + esc(s.n) + '</option>').join('') + '</select><button class="btn tiny" data-lv="ayEkle">Ekle</button><small>Bunu yalnız sen görürsün. Otomatik dağıtım bu ikisini aynı bilgisayara koymaz.</small></div>';
       }
     },
@@ -7701,7 +7819,8 @@ const Pano = (() => {
   LVA.gsEkran = () => { Pen.kapat(); yap('goster', { k: 'ekran' }); }; LVA.gsTahta = () => { Pen.kapat(); yap('goster', { k: 'tahta' }); tahtaAc(); };
   LVA.sbS = d => { const i = sb.indexOf(d.g); if (i >= 0) sb.splice(i, 1); else sb.push(d.g); LVC.sb = sb; lvcKaydet(); Pen.yenile(); }; LVA.sbGo = () => { yap('serbest', { l: sb.slice() }); Pen.kapat(); };
   LVA.msG = d => { const t = d.m || ($('#msT') || {}).value; if (!t || !t.trim()) return; yap('mesaj', { m: t.trim(), i: d.i || '💬', d: cur.d || null }); Pen.kapat(); note('💬 Gönderildi'); };
-  LVA.otEkle = () => { const i = $('#otYeni'); if (i && i.value.trim()) { yap('ekleOgrenci', { n: i.value.trim() }); i.value = ''; } }; LVA.ayEkle = () => { const a = $('#ayA').value, b = $('#ayB').value; if (a && b && a !== b) yap('ayri', { a, b }); };
+  LVA.yokEk = () => { const g = $('#yokD'); if (g && g.value.trim()) { yap('adEkle', { d: cur.d, i: cur.i, n: g.value.trim() }); Pen.kapat(); setTimeout(ciz, 60); } };
+  LVA.otEkle = q => { const i = $('#otYeni'); if (q && q.n) { yap('ekleOgrenci', { n: q.n }); if (i) i.value = ''; } else if (i && i.value.trim()) { yap('ekleOgrenci', { n: i.value.trim() }); i.value = ''; } }; LVA.ayEkle = () => { const a = $('#ayA').value, b = $('#ayB').value; if (a && b && a !== b) yap('ayri', { a, b }); };
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.otur && t.value) { const p = D.pc.find(x => x.d === t.dataset.otur); if (p) yap('pcotur', { d: p.d, w: p.w.map(x => x[0]).concat(t.value) }); t.value = ''; } });
   LVA.bmK = () => { yap('ayar', { k: 'bm', v: $('#bmT').value.trim() }); note('✓ Kaydedildi'); }; LVA.hepYenile = () => sure('Bütün bilgisayarlarda sayfa yenilensin mi? Süren oyun yarım kalır.', '🔄 Yenile', () => D.pc.forEach(p => { if (p.a) yap('pcyenile', { d: p.d }); }), 'primary');
   LVA.pcNo = d => { const p = D.pc.find(x => x.d === d.d); if (!p) return; Pen.ac({ ad: 'pcno', baslik: 'Bilgisayar numarası', html: '<p>Şu an <b>' + p.no + '</b>. Seçtiğin numara başka bilgisayardaysa ikisi yer değiştirir.</p><div class="pnkim">' + Array.from({ length: Math.max(12, D.pc.length + 3) }, (x, i) => '<button data-lv="pn" data-kp="1" data-a="pcno"' + J({ d: d.d, no: i + 1 }) + ' class="' + (p.no === i + 1 ? 'sel' : '') + '">' + (i + 1) + '</button>').join('') + '</div>' }); };
@@ -7761,7 +7880,7 @@ const Bag = (() => {
     const d = Ag.durum(), b = Og.canli;
     return (b ? '<p class="lvok">🟢 Öğretmeninin sınıfına bağlısın' + (LVC.no ? ' · ' + LVC.no + ' numara' : '') + '</p>' : LVC.kod && Ag.acik ? '<p class="lvok">' + (d.var_ ? '✅ Hazır. Öğretmenin dersi başlatınca kendiliğinden bağlanır.' : '⏳ Bağlantı yolu aranıyor…') + '</p>' : '<p>Öğretmeninin verdiği 12 rakamlı kodu yaz. Bir kez yazman yeterli.</p>') +
       '<div class="row"><input class="lvin kod" id="bgK" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="' + (LVC.kod ? 'Kod kayıtlı ✓' : '0000 0000 0000') + '"><button class="btn primary" data-lv="bagGir">Bağlan</button></div>' + (LVC.kod && Ag.acik && !b ? yollar(d) : '') + Guncel.webH(ileri) +
-      (TOUCH || ileri || LVC.kod ? '<div class="lvalt sol">' + (TOUCH || ileri ? '<button class="btn small" data-lv="kumOl">📱 Bu cihaz öğretmenin kumandası</button>' : '') + (LVC.kod ? '<button class="btn small" data-lv="bagSil">⛔ Bağlantıyı kaldır</button>' : '') + '</div>' : '') + gelismis();
+      (TELEFON || TOUCH || ileri || LVC.kod ? '<div class="lvalt sol">' + (TELEFON || TOUCH || ileri ? '<button class="btn small" data-lv="kumOl">📱 Bu cihaz öğretmenin kumandası</button>' : '') + (LVC.kod ? '<button class="btn small" data-lv="bagSil">⛔ Bağlantıyı kaldır</button>' : '') + '</div>' : '') + gelismis();
   }
   function ac() { Pen.ac({ ad: 'bag', baslik: 'Sınıfa bağlan', html: ogrenci }); }
   setInterval(() => { if (Pen.ad === 'bag' && LV && LV.rol() === 'S' && !(document.activeElement && Pen.govde.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) Pen.yenile(); }, 1200);
@@ -7769,7 +7888,8 @@ const Bag = (() => {
   const izinli = (f, sor) => { if (Og.canli || sor) askPass('🔒 Öğretmen izni', f); else f(); };
   LVA.bagIl = () => { ileri = !ileri; Pen.yenile(); }; LVA.bagGir = () => { const v = kodTemiz(($('#bgK') || {}).value); if (v.length !== 12) { if (LVC.kod && !v) { LVC.oto = 1; lvcKaydet(); Og.baslat(); Pen.yenile(); return; } note('Kod 12 rakam olmalı (' + v.length + ' rakam yazdın).'); return; } izinli(() => { LVC.kod = v; LVC.oto = 1; lvcKaydet(); if (Og.canli) Og.birak('cik'); Og.baslat(); const k = $('#bgK'); if (k) k.blur(); Pen.yenile(true); }, !!LVC.kod && LVC.kod !== v); };
   LVA.bagSil = () => askPass('⛔ Sınıf bağlantısını kaldır', () => { if (Og.canli) Og.birak('cik'); Ag.dur(); LVC.kod = ''; LVC.no = null; lvcKaydet(); Og.cipCiz(); Pen.kapat(); });
-  LVA.kumOl = () => { const v = kodTemiz(($('#bgK') || {}).value); if (v.length === 12) LVC.kod = v; if (!LVC.kod) { note('Önce 12 rakamlı sınıf kodunu yaz.'); return; } izinli(() => { if (Og.canli) Og.birak('cik'); LVC.km = 1; lvcKaydet(); Pen.kapat(); Kum.baglan(); go('sinif'); chip(); }, !TOUCH); };
+  LVA.kumOl = () => { const v = kodTemiz(($('#bgK') || {}).value); if (v.length === 12) LVC.kod = v; if (!LVC.kod) { note('Önce 12 rakamlı sınıf kodunu yaz.'); return; } izinli(() => { if (Og.canli) Og.birak('cik'); LVC.km = 1; lvcKaydet(); Pen.kapat(); Kum.baglan(); go('sinif'); chip(); }, !TELEFON && !TOUCH && (!!S.pass || !!window.BA11K || !!LVC.no)); };
+  /* telefonda şifre sorulmaz: şifreyi öğretmen bilgisayarı doğrular (Kum). Sınıfa bağlı ya da kurulmuş bilgisayarda çocuk kumandaya geçemesin diye izin istenir */
   LVA.bagK = () => { if (LV.rol() === 'S' && !TOUCH) { const d = ['bgL', 'bgU', 'bgN', 'bgP'].map(i => $('#' + i).value); askPass('🔒 Öğretmen izni', () => { ileri = true; Pen.yenile(true); ['bgL', 'bgU', 'bgN', 'bgP'].forEach((i, n) => { const e = $('#' + i); if (e) e.value = d[n]; }); bagKaydet(); }); return; } bagKaydet(); };
   const bagKaydet = () => { const l = $('#bgL').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 4), u = $('#bgU').value.trim(); if (u && !/^wss?:\/\//.test(u)) { note('Sunucu adresi wss:// ile başlamalı.'); return; } LVC.lan = l; LVC.ozel = u ? { url: u, user: $('#bgN').value.trim() || undefined, pass: $('#bgP').value || undefined } : null; lvcKaydet(); note('✓ Kaydedildi'); if (LV.rol() === 'H') Sn.yenidenBaglan(); else if (LV.rol() === 'S') Og.baslat(); else Kum.baglan(); Pen.yenile(true); };
   LVA.kodKop = () => copyText(LVC.kod).then(o => note(o ? '📋 Kod kopyalandı' : kodYaz(LVC.kod))); LVA.kodDeg = () => sure('Yeni kod oluşturulsun mu? Bütün bilgisayarlara yeni ayar dosyasını koyman ya da yeni kodu yazman gerekir.', '🔄 Yeni kod', () => { Sn.act.kodYeni({}); Pen.yenile(true); });
@@ -7795,7 +7915,7 @@ LV = {
   siki: () => LV.rol() === 'S' && Og.canli && !teacherOK && !!Og.st && Og.st.gv > 0 && !(Og.st.et && Og.st.et.serb), birakma: () => LV.rol() === 'H' ? Sn.acik : LV.rol() === 'S' && LV.siki() && !Og.cikisIzin && !DEMO, sesUst: () => LV.rol() === 'S' && Og.canli && Og.st && Og.st.ss != null ? Og.st.ss : null,
   sabit() { if (LV.rol() !== 'S' || !Og.canli) return null; const kw = Og.w(), sr = Og.kos && Og.kos.sira, w = sr && sr.length === kw.length && sr.every(x => kw.indexOf(x) >= 0) ? sr : kw; if (!w.length) return Og.st && Og.st.os === 2 ? [{ key: 'n:' + (LVC.no || '?') + ' numara', sid: null, name: (LVC.no || '?') + ' numara' }] : null; return w.map(id => { const s = S.students[id]; return { key: id, sid: s ? id : null, name: s ? s.name : Og.adOf(id) }; }); },
   sure: () => LV.rol() === 'S' && Og.kos && Og.kos.ko.sn ? +Og.kos.ko.sn : null, tur: () => LV.rol() === 'S' && Og.kos ? +Og.kos.ko.tr || 1 : null, sonaAt: sid => LV.rol() === 'H' && Davr.say(sid, -1) >= 2,
-  bitti(g) { if (LV.rol() === 'S') Og.bitti(g); }, degis(p) { if (LV.rol() !== 'S' || !Og.canli) return ''; const k = Og.w(); return (k.length > 1 && Object.keys(Match.played).length ? '<div class="lvdegis">🔄 Yer değiştirin! Klavye ve fare artık ' + adEk(p.name, 'de') + '.</div>' : k.length > 1 ? '<div class="lvdegis">Önce <b>' + esc(p.name) + '</b> oynuyor. Arkadaşın ekrana bakıp yardım edebilir, tuşa basmaz.</div>' : '') + (Og.kos ? '<div class="lvoto"></div>' : ''); },
+  bitti(g) { if (LV.rol() === 'S') Og.bitti(g); }, degis(p) { if (LV.rol() !== 'S' || !Og.canli) return ''; const k = Og.w(); return (k.length > 1 && Object.keys(Match.played).length ? '<div class="lvdegis">🔄 Yer değiştirin! Klavye ve fare artık ' + adEk(p.name, 'de') + '.</div>' : k.length > 1 ? '<div class="lvdegis">Önce <b>' + esc(p.name) + '</b> oynuyor. ' + (k.length > 2 ? 'Arkadaşların' : 'Arkadaşın') + ' ekrana bakıp yardım edebilir, tuşa basmaz.</div>' : '') + (Og.kos ? '<div class="lvoto"></div>' : ''); },
   lb(k, n, s, asc, g) { if (LV.rol() === 'S') Og.lb(k, n, s, asc, g); }, kayit(sid, g, sc, L, secs, det, at) { const r = LV.rol(); if (r === 'S') Og.kayit(sid, g, sc, L, secs, det, at); else if (r === 'H') Ders.sonuc(sid, g.id, sc, at, secs); }, konu(sid, t, ok) { if (!sid) return; const r = LV.rol(); if (r === 'S') Og.konu(sid, t, ok); else if (r === 'H') Ders.konu(sid, { [t]: [ok ? 1 : 0, 1] }); },
   panoAc: () => Pano.ac(), dersPaneli: () => Ders.panel(), ogrenciKarti: s => Ders.ogrKart(s), davDugme: s => LV.rol() === 'H' ? Davr.dugme(s) : '', sesSatir: () => LV.rol() === 'H' ? sesSatir() : '', sesAcik: () => LV.rol() === 'H' && !!Sessiz.ozet().a
 };
